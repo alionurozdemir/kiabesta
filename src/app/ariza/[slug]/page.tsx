@@ -2,13 +2,28 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, AlertTriangle, Compass, Download, PackageCheck } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  AlertTriangle,
+  Compass,
+  Download,
+  GraduationCap,
+  PackageCheck,
+} from "lucide-react";
 import { ARIZALAR, CATEGORY_META, getArizaBySlug } from "@/data/arizalar";
+import { getDiyLessonByArizaSlug } from "@/data/kendin-yap";
 import { getCleanPartLabel, getMuadilParcalarByArizaSlug } from "@/data/muadil-parcalar";
-import { PDF_HREF, SITE_URL } from "@/data/site";
+import {
+  BOOKLET_PAGE_MAP,
+  DEFAULT_OG_IMAGE,
+  PDF_HREF,
+  SITE_OG_NAME,
+  SITE_URL,
+} from "@/data/site";
 import { RichText } from "@/components/rich-text";
 import { SchemaDiagram } from "@/components/schema-diagrams";
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 
 export function generateStaticParams() {
   return ARIZALAR.map((a) => ({ slug: a.slug }));
@@ -23,6 +38,10 @@ export async function generateMetadata({
   const ariza = getArizaBySlug(slug);
   if (!ariza) return {};
 
+  const ogImage = ariza.photos[0]
+    ? { url: ariza.photos[0].src, alt: ariza.photos[0].alt }
+    : DEFAULT_OG_IMAGE;
+
   return {
     title: ariza.seoTitle,
     description: ariza.seoDescription,
@@ -36,14 +55,19 @@ export async function generateMetadata({
       canonical: `/ariza/${ariza.slug}`,
     },
     openGraph: {
+      siteName: SITE_OG_NAME,
       title: ariza.seoTitle,
       description: ariza.seoDescription,
       url: `${SITE_URL}/ariza/${ariza.slug}`,
       type: "article",
       locale: "tr_TR",
-      images: ariza.photos[0]
-        ? [{ url: ariza.photos[0].src, alt: ariza.photos[0].alt }]
-        : undefined,
+      images: [ogImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: ariza.seoTitle,
+      description: ariza.seoDescription,
+      images: [ogImage.url],
     },
   };
 }
@@ -102,6 +126,7 @@ export default async function ArizaDetailPage({
 
   const isDanger = ariza.warningLevel === "danger";
   const relatedParts = getMuadilParcalarByArizaSlug(ariza.slug);
+  const relatedLesson = getDiyLessonByArizaSlug(ariza.slug);
 
   return (
     <article className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6">
@@ -119,7 +144,7 @@ export default async function ArizaDetailPage({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#E8E8E8] bg-[#F8F9FA] px-3.5 py-1.5 text-xs font-bold text-[#646464] hover:border-[#2A2A2A] hover:bg-white hover:text-[#090C1D]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#E8E8E8] bg-[#F8F9FA] px-3.5 py-1.5 text-xs font-bold text-[#646464] hover:border-[#2A2A2A] hover:bg-white hover:text-[#090C1D] print:hidden"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Belirti İndeksine Dön
@@ -381,10 +406,10 @@ export default async function ArizaDetailPage({
         </div>
       </section>
 
-      {/* Subtle Cross-Links to 3-Question Wizard & Equivalent Parts Table */}
+      {/* Subtle Cross-Links to 3-Question Wizard, Equivalent Parts & DIY Lesson */}
       <section
-        aria-label="Teşhis ve muadil parça bağlantıları"
-        className="grid gap-3 sm:grid-cols-2"
+        aria-label="Teşhis, muadil parça ve kendin yap bağlantıları"
+        className="grid gap-3 md:grid-cols-3 print:hidden"
       >
         <Link
           href="/ariza-bul"
@@ -424,12 +449,32 @@ export default async function ArizaDetailPage({
           </div>
           <ArrowRight className="h-4 w-4 shrink-0 text-[#838383] transition-transform group-hover:translate-x-0.5 group-hover:text-[#047857]" />
         </Link>
+
+        <Link
+          href={relatedLesson ? `/kendin-yap#${relatedLesson.id}` : "/kendin-yap"}
+          className="group flex items-center justify-between gap-3 rounded-[18px] border border-[#E8E8E8] bg-[#F8F9FA] px-4 py-3.5 transition-colors hover:border-[#6647F0] hover:bg-white"
+        >
+          <div className="flex items-start gap-2.5">
+            <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-[#6647F0]" />
+            <div>
+              <p className="text-xs font-bold text-[#090C1D] group-hover:text-[#6647F0]">
+                Kendin Yap / Ustadan Öğren
+              </p>
+              <p className="text-[11px] text-[#646464]">
+                {relatedLesson
+                  ? `${relatedLesson.number}. ${relatedLesson.title}`
+                  : "Bakım aralıkları ve ustadan video çekim listesi."}
+              </p>
+            </div>
+          </div>
+          <ArrowRight className="h-4 w-4 shrink-0 text-[#838383] transition-transform group-hover:translate-x-0.5 group-hover:text-[#6647F0]" />
+        </Link>
       </section>
 
       {/* Prev / Next Navigation + PDF CTA */}
       <nav
         aria-label="Diğer arıza sayfaları"
-        className="flex flex-col justify-between gap-3 border-t border-[#E8E8E8] pt-6 sm:flex-row sm:items-center"
+        className="flex flex-col justify-between gap-3 border-t border-[#E8E8E8] pt-6 sm:flex-row sm:items-center print:hidden"
       >
         <div>
           {prevAriza ? (
@@ -474,7 +519,7 @@ export default async function ArizaDetailPage({
               href="/bagaj-listesi"
               className="inline-flex items-center gap-2 rounded-full border border-[#00C07A] bg-[#ECFDF5] px-4 py-2 text-xs font-bold text-[#047857]"
             >
-              Sayfa 14: Bagaj Listesi
+              Sayfa {BOOKLET_PAGE_MAP.bagajParcalar}: Bagaj Listesi
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           )}

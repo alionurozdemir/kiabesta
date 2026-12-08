@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ARIZALAR } from "@/data/arizalar";
+import { TEN_CRITICAL_SPARES } from "@/data/bagaj-listesi";
 import { DIY_LESSONS } from "@/data/kendin-yap";
-import { PDF_HREF } from "@/data/site";
+import { BOOKLET_PAGES, PDF_HREF } from "@/data/site";
 
 export function SiteFooter() {
   return (
@@ -26,7 +27,7 @@ export function SiteFooter() {
                 download
                 className="inline-flex items-center rounded-full border border-[#D4D4D4] bg-white px-4 py-1.5 text-xs font-bold text-[#090C1D] hover:border-[#0091FF] hover:text-[#0369A1]"
               >
-                Baskıya Hazır A5 El Kitapçığını İndir (16 Sayfa PDF)
+                Baskıya Hazır A5 El Kitapçığını İndir ({BOOKLET_PAGES} Sayfa PDF)
               </a>
             </div>
           </div>
@@ -61,12 +62,12 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link href="/muadil-parcalar" className="hover:text-[#090C1D]">
-                  Muadil Parça &amp; Donör Araç Tablosu
+                  Muadil Parça &amp; Ortak Araçlar Tablosu
                 </Link>
               </li>
               <li>
                 <Link href="/bagaj-listesi" className="hover:text-[#090C1D]">
-                  Bagaj 10 Kritik Parça &amp; Takım Listesi
+                  Bagaj {TEN_CRITICAL_SPARES.length} Kritik Parça &amp; Takım Listesi
                 </Link>
               </li>
               <li>

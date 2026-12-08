@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "build:pdf": "python ../booklet_v2_pages.py"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

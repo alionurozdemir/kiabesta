@@ -191,7 +191,7 @@ export const DIAGNOSTIC_NODES: Record<DiagnosticNodeId, DiagnosticNode> = {
           arizaSlug: "on-radyator-delindi-acil-epoksi-yama",
           triageLevel: "caution",
           summary:
-            "Suyu deliğin altına indirip yüzeyi yağsızlaştırarak kurula; `Sun-Fix` iki bileşenli epoksi macunla dıştan 20 dakikada yama yap. Toz veya sıvı radyatör tıkayıcı dökme — kanalları tıkar.",
+            "Suyu deliğin altına indirip yüzeydeki yağı temizleyip kurula; `Sun-Fix` iki bileşenli epoksi macunla dıştan 20 dakikada yama yap. Toz veya sıvı radyatör tıkayıcı dökme — kanalları tıkar.",
           immediateAction:
             "Motoru soğut, suyu deliğin altına indirip kapağı 1. çentikte basınçsız kullanarak radyatörcüye git.",
         },
@@ -278,7 +278,7 @@ export const DIAGNOSTIC_NODES: Record<DiagnosticNodeId, DiagnosticNode> = {
         id: "q2-b2-mars-basiyor",
         label: "Marş normal basıyor ama motor çalışmıyor (veya soğukta çok zor çalışıyor)",
         shortTrail: "Marş basıyor ama almıyor",
-        hint: "Marş çeviriyor fakat motor ateşlemiyor",
+        hint: "Marş çeviriyor fakat motor çalışmıyor (yakıtı yakmıyor)",
         theme: "amber",
         nextNodeId: "q3-yakit-atesleme",
       },

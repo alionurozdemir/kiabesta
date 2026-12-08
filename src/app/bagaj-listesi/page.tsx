@@ -2,14 +2,23 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, GraduationCap } from "lucide-react";
 import { BagajChecklistClient } from "@/components/bagaj-checklist-client";
-import { TEN_CRITICAL_SPARES, WRENCH_MAP } from "@/data/bagaj-listesi";
+import {
+  TEN_CRITICAL_SPARES,
+  TOOL_MODULE_GROUPS,
+  WRENCH_MAP,
+} from "@/data/bagaj-listesi";
 import { DIY_LESSONS } from "@/data/kendin-yap";
-import { SITE_URL } from "@/data/site";
+import {
+  BOOKLET_PAGE_MAP,
+  DEFAULT_OG_IMAGE,
+  SITE_OG_NAME,
+  SITE_URL,
+} from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Yolda Bırakmayacak 10 Kritik Yedek Parça & Modüler Takım Çantası",
+  title: `Yolda Bırakmayacak ${TEN_CRITICAL_SPARES.length} Kritik Yedek Parça & Modüler Takım Çantası`,
   description:
-    "1994 Kia Besta 2.2 Dizel (Mazda R2) bagajında her zaman bulunması gereken 10 kritik yedek parça, birebir OEM/muadil kodları, basılabilir poster ve 4 modüllü takım çantası listesi.",
+    `1994 Kia Besta 2.2 Dizel (Mazda R2) bagajında her zaman bulunması gereken ${TEN_CRITICAL_SPARES.length} kritik yedek parça, birebir OEM/muadil kodları, basılabilir poster ve ${TOOL_MODULE_GROUPS.length} modüllü takım çantası listesi.`,
   keywords: [
     "Kia Besta bagaj yedek parça",
     "Kia Besta 10 kritik parça",
@@ -24,12 +33,21 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/bagaj-listesi" },
   openGraph: {
-    title: "Yolda Bırakmayacak 10 Kritik Yedek Parça — 1994 Kia Besta 2.2 Dizel",
+    siteName: SITE_OG_NAME,
+    title: `Yolda Bırakmayacak ${TEN_CRITICAL_SPARES.length} Kritik Yedek Parça — 1994 Kia Besta 2.2 Dizel`,
     description:
-      "Bagajda her zaman bulunması gereken 10 kritik parça, tek tıkla kopyalanan birebir kodlar, ustaya söyleyeceğin notlar ve modüler takım çantası.",
+      `Bagajda her zaman bulunması gereken ${TEN_CRITICAL_SPARES.length} kritik parça, tek tıkla kopyalanan birebir kodlar, ustaya söyleyeceğin notlar ve modüler takım çantası.`,
     url: `${SITE_URL}/bagaj-listesi`,
     type: "website",
     locale: "tr_TR",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Yolda Bırakmayacak ${TEN_CRITICAL_SPARES.length} Kritik Yedek Parça — 1994 Kia Besta 2.2 Dizel`,
+    description:
+      `Bagajda her zaman bulunması gereken ${TEN_CRITICAL_SPARES.length} kritik parça, birebir kodlar, basılabilir poster ve ${TOOL_MODULE_GROUPS.length} modüllü takım çantası.`,
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 
@@ -67,7 +85,7 @@ export default function BagajListesiPage() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-10 px-4 py-8 sm:px-6 print:max-w-none print:space-y-4 print:px-2 print:py-2">
+    <div className="mx-auto max-w-6xl space-y-10 px-4 py-8 sm:px-6 print:max-w-none print:space-y-0 print:px-2 print:py-2">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -87,7 +105,8 @@ export default function BagajListesiPage() {
             Belirti İndeksine Dön
           </Link>
           <span className="inline-flex rounded-full border-2 border-[#2A2A2A] bg-white px-4 py-1 text-xs font-bold text-[#090C1D]">
-            10 Kritik Parça • Sayfa 14 – 15
+            {TEN_CRITICAL_SPARES.length} Kritik Parça • Sayfa {BOOKLET_PAGE_MAP.bagajParcalar} –{" "}
+            {BOOKLET_PAGE_MAP.bagajTakim}
           </span>
         </div>
 
@@ -97,12 +116,13 @@ export default function BagajListesiPage() {
         </span>
 
         <h1 className="font-display text-3xl font-extrabold tracking-[-0.035em] text-[#090C1D] sm:text-4xl">
-          Yolda Bırakmayacak 10 Kritik Parça &amp; Takım Çantası
+          Yolda Bırakmayacak {TEN_CRITICAL_SPARES.length} Kritik Parça &amp; Takım Çantası
         </h1>
         <p className="max-w-3xl text-base text-[#646464]">
-          1994 Kia Besta 2.2 Dizel (Mazda R2) için zor bulunan ama yolda bırakan 10 kritik yedek
-          parça, tek tıkla kopyalanan birebir kodlar, basılabilir bagaj posteri ve dağınıklığı
-          önleyen 4 modüllü takım çantası düzeni.
+          1994 Kia Besta 2.2 Dizel (Mazda R2) için zor bulunan ama yolda bırakan{" "}
+          {TEN_CRITICAL_SPARES.length} kritik yedek parça, tek tıkla kopyalanan birebir kodlar,
+          basılabilir bagaj posteri ve dağınıklığı önleyen {TOOL_MODULE_GROUPS.length} modüllü takım
+          çantası düzeni.
         </p>
       </div>
 
@@ -110,10 +130,7 @@ export default function BagajListesiPage() {
       <BagajChecklistClient />
 
       {/* 1-Second Metric Wrench Map */}
-      <section
-        id="takim-cantasi"
-        className="rounded-[22px] border border-[#E8E8E8] bg-[#F8F9FA] p-5 print:hidden"
-      >
+      <section className="rounded-[22px] border border-[#E8E8E8] bg-[#F8F9FA] p-5 print:hidden">
         <p className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.07em] text-[#838383]">
           1 SANİYELİK METRİK ANAHTAR HARİTASI — MAZDA R2 MOTOR
         </p>
@@ -136,11 +153,11 @@ export default function BagajListesiPage() {
           <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-[#6647F0]" />
           <div>
             <h2 className="font-display text-base font-extrabold text-[#090C1D]">
-              Bu Parçaları Ustaya Para Bayılmadan Kendin Değiştirmeyi Öğren
+              Bu Parçaları Her Seferinde İşçilik Ödemeden Kendin Değiştirmeyi Öğren
             </h2>
             <p className="mt-0.5 text-xs leading-relaxed text-[#646464]">
-              {DIY_LESSONS.length} temel işlemin kilometre aralığı, 3–4 adımlık özeti ve ustaya
-              videoya çektireceğin soru listesi tek sayfada.
+              {DIY_LESSONS.length} temel işlemin kilometre aralığı, 3–4 adımlık özeti ve ustadan
+              öğrenip videoya çekeceğin soru listesi tek sayfada.
             </p>
           </div>
         </div>

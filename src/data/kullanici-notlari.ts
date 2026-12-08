@@ -18,7 +18,7 @@ export const SAHA_NOTLARI: SahaNotu[] = [
     date: "Araç Teyit Notu",
     tag: "YAĞ FİLTRESİ",
     title: "Yağ filtresi almadan önce mevcut filtrenin conta çapına bak",
-    body: "1994 Kia Besta 2.2 (Mazda R2) bloklarının bazılarında standart `65 mm` contalı yağ filtresi (`MANN W 811/80` / `Filtron OP 617` / `Mahle OC 205` — eski `MANN W 920/41` üretimden kalktı), bazılarında ise geniş `98 mm` flanşlı / ikinci bypass filtresi (`MANN W 1114/80` / `Filtron OP 589`) bulunur. Sanayide sıkça önerilen `MANN W 814/80` (`92 mm` uzun), `MANN W 920/45` (`M22×1.5`) ve Hyundai H100 / Pregio `M26×1.5` filtreler Mazda R2 kütüğüne uymaz.",
+    body: "1994 Besta 2.2 (Mazda R2) bloklarında ya standart `65 mm` contalı (`MANN W 811/80` / `Filtron OP 617` / `Mahle OC 205` — eski `MANN W 920/41` kalktı) ya da geniş `98 mm` flanşlı (`MANN W 1114/80` / `Filtron OP 589`) yağ filtresi çıkar. Sanayide sık önerilen `MANN W 814/80` (`92 mm`), `W 920/45` (`M22 × 1.5`) ve Hyundai H100 / Pregio `M26 × 1.5` filtreler uymaz — eski filtrenin conta çapını mutlaka ölç.",
   },
   {
     id: "not-2",

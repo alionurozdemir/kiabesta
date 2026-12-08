@@ -107,12 +107,12 @@ export const ARIZALAR: ArizaSpec[] = [
       "Hararet ibresi yükseliyor, kalorifer soğuk üflüyor veya su taşıyorsa güvenli şekilde havasını al.",
     seoTitle: "Kia Besta 2.2 Dizel Hararet ve Radyatör Hava Alma Rehberi (Mazda R2)",
     seoDescription:
-      "1994 Kia Besta 2.2 dizel (Mazda R2) hararet yükseldiğinde ve su hortumları hava yaptığında adım adım güvenli hava alma, 0.9 bar kapak ve conta kontrolü.",
+      "1994 Kia Besta 2.2 dizel (Mazda R2) hararet yükseldiğinde ve su hortumları hava yaptığında adım adım güvenli hava alma, 0.9 Bar kapak ve conta kontrolü.",
     seoKeywords: [
       "kia besta hararet",
       "kia besta hava alma",
       "mazda r2 hararet",
-      "kia besta 0.9 bar radyatör kapağı",
+      "kia besta 0.9 Bar radyatör kapağı",
     ],
     diagnosis: {
       belirti:
@@ -122,10 +122,10 @@ export const ARIZALAR: ArizaSpec[] = [
       hizliTest:
         "Su tam görünse bile **su hortumlarında hava** olabilir; hortumları elinle sıkıp bak.",
     },
-    tools: ["5L Saf Su", "Kalın Bez", "0.9 Bar Kapak", "Teker Takozu"],
+    tools: ["5 L Saf Su", "Kalın Bez", "0.9 Bar Kapak", "Teker Takozu"],
     bagItems: [
-      "**Radyatör Kapağı:** `0.9 Bar` (`Gates RC124` / Mobis — `1.1 bar` takma).",
-      "**Soğutma Sıvısı:** 5L saf su + antifriz karışımı.",
+      "**Radyatör Kapağı:** `0.9 Bar` (`Gates RC124` / Mobis — `1.1 Bar` takma).",
+      "**Soğutma Sıvısı:** `5 L` saf su + antifriz karışımı.",
       "**Güvenlik:** Yokuşta park için teker takozu + kalın bez.",
     ],
     bagTip: "Sıcak radyatör kapağını asla çıplak elle açma — en az 20 dk soğut.",
@@ -157,7 +157,7 @@ export const ARIZALAR: ArizaSpec[] = [
       },
       {
         title: "Rölantide üst hortumu sıkarak havayı at",
-        body: "Motoru rölantide çalıştır; üst su hortumunu elinle sıkarak **hava kabarcığı bitene kadar** su ekle. `0.9 bar` kapağı sağlamca kapat.",
+        body: "Motoru rölantide çalıştır; üst su hortumunu elinle sıkarak **hava kabarcığı bitene kadar** su ekle. `0.9 Bar` kapağı sağlamca kapat.",
       },
     ],
     warningLevel: "danger",
@@ -194,11 +194,11 @@ export const ARIZALAR: ArizaSpec[] = [
       hizliTest:
         "Radyatörün **üst kalın hortumu çok sıcak**, alt hortumu soğuksa termostat su geçirmiyordur.",
     },
-    tools: ["10 mm", "12 mm", "Lokma + Cırcır", "5L Saf Su"],
+    tools: ["10 mm", "12 mm", "Lokma + Cırcır", "5 L Saf Su"],
     bagItems: [
       "**Çift Kapaklı Termostat (88°C):** `Tama WW54EM-88A` (`0K710-15-171`) + conta.",
       "**Yanlış Parça Uyarısı:** !!`W54-82` tek kapaklı Nissan parçasıdır, kullanılmaz!!.",
-      "**Takviye:** Sökümde eksilen su için `5L` saf su / antifriz.",
+      "**Takviye:** Sökümde eksilen su için `5 L` saf su / antifriz.",
     ],
     bagTip: "Bu motor sadece çift kapaklı (bypasslı) termostatla soğutur.",
     photos: [
@@ -226,7 +226,7 @@ export const ARIZALAR: ArizaSpec[] = [
       },
       {
         title: "Suyu tamamla ve su hortumlarının havasını al",
-        body: "**Sayfa 2** adımlarıyla hafif yokuşta suyu doldur, hava kabarcığı bitene kadar havasını alıp hararet ibresini kontrol et.",
+        body: "**Hararet & Hava Alma (Sayfa 2)** adımlarıyla hafif yokuşta suyu doldur, hava kabarcığı bitene kadar havasını alıp hararet ibresini kontrol et.",
       },
     ],
     warningLevel: "danger",
@@ -340,7 +340,7 @@ export const ARIZALAR: ArizaSpec[] = [
     },
     tools: ["17 mm Açık Ağız", "10 mm", "12 mm", "Temiz Bez"],
     bagItems: [
-      "**Mazot Filtresi:** `Filtron PP 922` veya `Mann WK 920/3`",
+      "**Mazot Filtresi:** `Filtron PP 922` veya `MANN WK 920/3`",
       "**Hortum & El Pompası:** `8 mm` yakıt hortumu + kelepçe, el pompası `Valeo MFP101` / `0K70A-23-550A`",
       "**Geceyse:** Şarjlı **kafa lambasını** tak — iki elin serbest kalır.",
     ],
@@ -396,11 +396,11 @@ export const ARIZALAR: ArizaSpec[] = [
       "Depoda mazot var ve marş basıyor ama egzozda duman yoksa stop müşürü açmıyordur.",
     seoTitle: "Kia Besta 2.2 Stop Müşürü (Mazot Kesici Valf) Arızası ve Acil Çözüm",
     seoDescription:
-      "Kia Besta 2.2 dizel marş basıyor ama egzozdan duman çıkmıyorsa Bosch 0330001015 12V stop müşürü testi, aküden direkt kablo ve 24 mm acil iptal yöntemi.",
+      "Kia Besta 2.2 dizel marş basıyor ama egzozdan duman çıkmıyorsa Bosch 0 330 001 015 12V stop müşürü testi, aküden direkt kablo ve 24 mm acil iptal yöntemi.",
     seoKeywords: [
       "kia besta stop müşürü",
       "mazot kesici valf arızası",
-      "Bosch 0330001015",
+      "Bosch 0 330 001 015",
       "mazda r2 stop selenoidi",
     ],
     diagnosis: {
@@ -411,18 +411,18 @@ export const ARIZALAR: ArizaSpec[] = [
       hizliTest:
         'Kontağı açınca (marşa basmadan) pompayı dinle: hafif **"tık" sesi yoksa** valf açmıyordur.',
     },
-    tools: ["24 mm İnce", "12V Kalem", "1.5 m Kablo", "10 mm"],
+    tools: ["24 mm İnce", "12V Kalem", "1.5 m Kablo", "8/10 mm"],
     bagItems: [
-      "**Stop Müşürü (12V):** `Bosch 0330001015` (yedek valf).",
-      "**Söküm için:** `10 mm` anahtar (akü kutup başı sökmek için) + temiz bez.",
+      "**Stop Müşürü (12V):** `Bosch 0 330 001 015` (yedek valf).",
+      "**Söküm için:** `8 mm` (`M5` kablo somunu) + `10 mm` (akü `(-)` kutup başı) + temiz bez.",
       "**Test için:** `12V` kontrol kalemi + `1.5 m` yalıtımlı kablo.",
     ],
     bagTip: "Önce fişte 12V ara — çoğu zaman sadece kablo kopuktur.",
     photos: [
       {
         src: "/images/s06_stop_solenoid_hd.png",
-        alt: "Bosch 0330001015 12V dizel stop müşürü",
-        caption: "Bosch 0330001015 — 12V Stop Müşürü (24 mm)",
+        alt: "Bosch 0 330 001 015 12V dizel stop müşürü",
+        caption: "Bosch 0 330 001 015 — 12V Stop Müşürü (24 mm)",
         callouts: ["24 mm altıgen gövde", "İç yay ve kauçuk uçlu iğne piston"],
       },
       {
@@ -443,7 +443,7 @@ export const ARIZALAR: ArizaSpec[] = [
       },
       {
         title: "12V var ama valf açmıyorsa iç pistonu çıkar",
-        body: "Önce akü **(-)** kutbunu sök. `24 mm` ince anahtarla müşürü aç; içindeki **küçük yay ve kauçuk uçlu iğne pistonu** çıkarıp boş gövdeyi geri tak.",
+        body: "Önce akü **(-)** kutbunu (`10 mm`) ve üstteki `M5` kablo somununu (`8 mm`) sök. `24 mm` ince anahtarla müşürü aç; içindeki **küçük yay ve kauçuk uçlu iğne pistonu** çıkarıp boş gövdeyi geri tak.",
       },
       {
         title: "Sanayiye varınca motoru viteste boğarak durdur",
@@ -467,30 +467,31 @@ export const ARIZALAR: ArizaSpec[] = [
     title: "Soğuk Havada Araç Çok Zor Çalışıyor",
     subtitle:
       "Soğuk havada uzun marş basınca egzozdan beyaz duman çıkıyorsa kızdırma bujileri ısıtmıyordur.",
-    seoTitle: "Kia Besta 2.2 Kızdırma Bujisi (NGK Y-107R) Test ve Değişim Rehberi",
+    seoTitle: "Kia Besta 2.2 Kızdırma Bujisi (11V NGK Y-701J / 10.5V Y-107R) Test ve Değişim",
     seoDescription:
-      "Kia Besta 2.2 dizel soğukta geç çalışıyorsa NGK Y-107R 10.5V kızdırma bujisi testi, 8-10 sn acil kızdırma ve 12 mm derin lokma ile kırmadan değişim.",
+      "Kia Besta 2.2 dizel soğukta geç çalışıyorsa 11V NGK Y-701J / Bosch 0 250 202 089 veya erken 10.5V NGK Y-107R buji testi, 7V voltaj tuzağı, 8–10 sn acil kızdırma ve 12 mm derin lokma değişimi.",
     seoKeywords: [
       "kia besta kızdırma bujisi",
+      "NGK Y-701J",
+      "Bosch 0 250 202 089",
       "NGK Y-107R",
-      "NGK 1229",
       "kia besta soğukta çalışmıyor",
     ],
     diagnosis: {
       belirti:
         "Soğuk havada uzun marş basınca egzozdan **beyaz duman** atıyor, motor zor çalışıyor.",
       sebep:
-        "Dizel motor soğukta **kızdırma bujisi** olmadan ateşleyemez; röle veya bujiler yanmıştır.",
+        "Dizel motor soğukta **kızdırma bujisi** ısıtmadan yakıtı tutuşturamaz; röle veya bujiler yanmıştır.",
       hizliTest:
         "Kızdırma ışığı yanmıyor ya da ısınınca **tek marşta çalışıyorsa** sorun bujilerdedir.",
     },
-    tools: ["12 mm Derin", "7 mm", "12V Kalem", "Kalın Kablo"],
+    tools: ["12 mm Derin", "7/10 mm", "12V Kalem", "Kalın Kablo"],
     bagItems: [
       "**Kızdırma Bujisi:** `11V` `NGK Y-701J` / `Bosch 0 250 202 089` veya erken seri `10.5V` `NGK Y-107R (1229)` (`M10×1.25` — !!`7V` alma!!).",
       "**Söküm:** Pas sökücü / balata spreyi (sıkışık buji için).",
       "**Acil Besleme:** `1.5 m` kalın kablo (en fazla 8–10 sn).",
     ],
-    bagTip: "10.5V bujilere en fazla 8–10 saniye elektrik ver.",
+    bagTip: "11V / 10.5V bujilere en fazla 8–10 saniye elektrik ver.",
     photos: [
       {
         src: "/images/s07_glowplug_photo.png",
@@ -499,9 +500,9 @@ export const ARIZALAR: ArizaSpec[] = [
       },
       {
         src: "/images/s07_glowplug_diagram.png",
-        alt: "NGK Y-107R 1229 kızdırma bujisi teknik ölçü şeması",
-        caption: "NGK Y-107R (1229) • 87 mm • 10.5V • 12 Hex",
-        callouts: ["10.5V hızlı ısıtıcı uç", "12 mm altıgen / M4 (7 mm) bara"],
+        alt: "NGK Y-107R (10.5V erken seri) kızdırma bujisi teknik ölçü şeması",
+        caption: "NGK Y-107R (10.5V Erken Seri) • 87 mm • 12 mm Altıgen",
+        callouts: ["11V / 10.5V ısıtıcı uç (7V alma)", "12 mm altıgen / M4 (7 mm) bara"],
       },
     ],
     stepsHint: "Sıkışık bujiyi zorlama — kırılırsa silindir kapağı sökülür",
@@ -520,7 +521,7 @@ export const ARIZALAR: ArizaSpec[] = [
       },
       {
         title: "Yanık bujiyi 12 mm derin lokmayla kırmadan değiştir",
-        body: "Sıkışıksa pas sökücü sıkıp geri-ileri oynatarak sök. Yeni `11V` (`NGK Y-701J` / `Bosch 0 250 202 089`) veya erken seri `10.5V` (`NGK Y-107R`) bujiyi elle oturtup tatlı sık (`15–20 Nm`).",
+        body: "Kontak kapalı ve akü **(-)** kutbu (`10 mm`) sökükken sıkışıksa pas sökücü sıkıp geri-ileri oynatarak sök. Yeni `11V` (`NGK Y-701J` / `Bosch 0 250 202 089`) veya erken seri `10.5V` (`NGK Y-107R`) bujiyi elle oturtup tatlı sık (`15–20 Nm`).",
       },
     ],
     warningLevel: "danger",
@@ -553,7 +554,7 @@ export const ARIZALAR: ArizaSpec[] = [
       belirti:
         'Kontağı çevirince göstergeler **sönüyor**, elektrik yok veya alttan tek **"tık"** geliyor.',
       sebep:
-        "Oksitli akü başı, kopmuş **ana sigorta (50/60A)**, bitik akü veya takılı marş otomatiği.",
+        "Oksitli akü başı, kopmuş **ana sigorta (50A/60A)**, bitik akü veya takılı marş otomatiği.",
       hizliTest:
         'Göstergeler parlak ama tek **"tık"** diyorsa akü dolu, **marş otomatiği** takılıdır.',
     },
@@ -581,7 +582,7 @@ export const ARIZALAR: ArizaSpec[] = [
     steps: [
       {
         title: "Koltuk altındaki akü başlarını ve şaseyi temizle",
-        body: "Ön koltuğu kaldır. Gevşek veya yeşil oksitli akü kutup başlarını (`10/12 mm`) sök, **zımparayla** parlat. Şase kablosunun gövde cıvatasını sık.",
+        body: "Ön koltuğu kaldır. Gevşek veya yeşil oksitli akü kutup başlarını **önce (-) eksi, sonra (+) artı** (`10/12 mm`) sök, **zımparayla** parlat. Şase kablosunun gövde cıvatasını sık; takarken önce **(+)**, en son **(-)** bağla.",
       },
       {
         title: "Hiç elektrik yoksa akü yanındaki ana sigortaya bak",
@@ -613,13 +614,14 @@ export const ARIZALAR: ArizaSpec[] = [
     title: "Debriyaj Pedalı Dipte Kaldı / Vitese Geçmiyor",
     subtitle:
       "Debriyaj pedalı yumuşadı veya dipte kaldıysa hidrolik yağı eksilmiş ya da hava yapmıştır.",
-    seoTitle: "Kia Besta Debriyaj Hava Alma ve Alt Merkez (CSC-112) Rehberi",
+    seoTitle: "Kia Besta Debriyaj Hava Alma ve Alt Merkez (ADM53611 / 0S093-41-920) Rehberi",
     seoDescription:
-      "Kia Besta 2.2 debriyaj pedalı boşa düştüğünde DOT 4 hidrolik ekleme, 8/10 mm alt merkez (CSC-112) hava alma sırası ve acil hareket yöntemi.",
+      "Kia Besta 2.2 debriyaj pedalı boşa düştüğünde DOT 4 hidrolik ekleme, 8/10 mm alt merkez (Blue Print ADM53611 / TCIC CSC-112 / 0S093-41-920) hava alma sırası ve acil hareket yöntemi.",
     seoKeywords: [
       "kia besta debriyaj hava alma",
       "kia besta debriyaj alt merkez",
-      "CSC-112",
+      "Blue Print ADM53611",
+      "TCIC CSC-112",
       "0S093-41-920",
     ],
     diagnosis: {
@@ -640,8 +642,8 @@ export const ARIZALAR: ArizaSpec[] = [
     photos: [
       {
         src: "/images/s09_clutch_slave_csc112.png",
-        alt: "Kia Besta debriyaj alt merkezi CSC-112",
-        caption: "Debriyaj Alt Merkezi CSC-112 (Şanzıman Yanı)",
+        alt: "Kia Besta debriyaj alt merkezi Blue Print ADM53611 / TCIC CSC-112 (0S093-41-920)",
+        caption: "Debriyaj Alt Merkezi — ADM53611 / TCIC CSC-112 (0S093-41-920)",
         callouts: ["8/10 mm hava alma memesi", "Lastik körük kaçak kontrolü"],
       },
     ],
@@ -682,12 +684,14 @@ export const ARIZALAR: ArizaSpec[] = [
     title: "Vites Kolu Boşta Sallanıyor / Vites Geçmiyor",
     subtitle:
       "Debriyaj sağlam ama vites kolu boşta sallanıyorsa şanzıman yanındaki halat ucu çıkmıştır.",
-    seoTitle: "Kia Besta Vites Halatı Çıkması ve Acil Kelepçe Kilidi (0K71E)",
+    seoTitle: "Kia Besta Vites Halatı Çıkması ve Acil Kelepçe Kilidi (0K710 / 0K71E)",
     seoDescription:
-      "1994 Kia Besta vites kolu boşta sallanıyor ve vites geçmiyorsa 0K71E vites halatı plastik burcu ve M10 rot başı acil X kelepçe kilidi yöntemi.",
+      "1994 Kia Besta vites kolu boşta sallanıyor ve vites geçmiyorsa 0K710-46-500/600 (erken) ve 0K71E-46-500E/600E (1995+) vites halatı plastik burcu ve M10 rot başı acil X kelepçe kilidi.",
     seoKeywords: [
       "kia besta vites geçmiyor",
       "kia besta vites halatı",
+      "0K710-46-500",
+      "0K710-46-600",
       "0K71E-46-500E",
       "0K71E-46-600E",
     ],
@@ -709,8 +713,8 @@ export const ARIZALAR: ArizaSpec[] = [
     photos: [
       {
         src: "/images/s10_shift_cable_aksoy.png",
-        alt: "Kia Besta 0K71E vites halatı göz burcu ve M10 rot başı",
-        caption: "Kia Besta Vites Halatı (0K71E) — Göz & Rot Ucu",
+        alt: "Kia Besta vites halatı (0K710 erken / 0K71E 1995+) göz burcu ve M10 rot başı",
+        caption: "Kia Besta Vites Halatı (0K710 / 0K71E) — Göz & Rot Ucu",
         callouts: ["Halat gözü / plastik burç", "M10 rot başı"],
       },
     ],
@@ -840,7 +844,7 @@ export const ARIZALAR: ArizaSpec[] = [
     bagItems: [
       "**Kalorifer İptali:** `16 mm` metal ek boru (rekor) + `Worldforce` kelepçeler.",
       "**Acil Bant:** Silikon bant (`Tesa 4600` / `Vodaseal` / `Boss Tape`).",
-      "**Takviye:** `5L` saf su + temiz bez.",
+      "**Takviye:** `5 L` saf su + temiz bez.",
     ],
     bagTip: "Kapağı 1. çentikte bırak — basınç yamayı patlatmasın.",
     photos: [
@@ -872,7 +876,7 @@ export const ARIZALAR: ArizaSpec[] = [
       },
       {
         title: "Kaçak ana kalın hortumdaysa silikon bantla sıkıca sar",
-        body: "Hortum yüzeyini bezle kurula. Kendinden kaynayan silikon bandı **%200 gerdirerek** yarığın **5 cm sağına ve soluna en az 6 kat** üst üste sar.",
+        body: "Hortum yüzeyini bezle kurula. Kendinden kaynayan silikon bandı **iki katına kadar gerdirerek** yarığın **5 cm sağına ve soluna en az 6 kat** üst üste sar.",
       },
       {
         title: "Suyu doldur, kapağı 1. çentikte bırakıp sanayiye git",
@@ -915,7 +919,7 @@ export const ARIZALAR: ArizaSpec[] = [
     },
     tools: ["Sun-Fix", "Balata Spreyi", "Zımpara", "Temiz Bez"],
     bagItems: [
-      "**Metal Epoksi Macun:** `Sun-Fix` 2 bileşenli macun (`100 g`) + `5L` saf su.",
+      "**Metal Epoksi Macun:** `Sun-Fix` 2 bileşenli macun (`100 g`) + `5 L` saf su.",
       "**Yüzey Hazırlığı:** Balata spreyi, ince zımpara, temiz kuru bez.",
       "**Koruma:** İş eldiveni (macunu ellerin temizken yoğurmak için).",
     ],
@@ -930,7 +934,7 @@ export const ARIZALAR: ArizaSpec[] = [
         src: "/images/s02_radiator.png",
         alt: "Kia Besta ön radyatör peteği",
         caption: "Ön Radyatör Peteği (Delik Su Üstünde Kuru Olmalı)",
-        callouts: ["Kurut + yağsızlaştır + hafif zımparala"],
+        callouts: ["Kurut + yağı temizle + hafif zımparala"],
       },
     ],
     stepsHint: "Macunun taş gibi sertleşmesi için 15–20 dk sabret",
@@ -940,7 +944,7 @@ export const ARIZALAR: ArizaSpec[] = [
         body: "Motor tamamen soğuyunca radyatör alt musluğundan veya hortumdan biraz su boşalt — **delik noktası tamamen kuru** kalmalı.",
       },
       {
-        title: "Delik etrafını yağsızlaştır ve hafif zımparala",
+        title: "Delik etrafındaki yağı temizle ve hafif zımparala",
         body: "Delik çevresindeki antifriz ve yağı **balata spreyi + temiz bezle** iyice temizle. Metal yüzeyi **zımpara ile hafifçe pürüzlendirip** kuru tut.",
       },
       {

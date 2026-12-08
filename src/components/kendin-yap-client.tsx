@@ -34,6 +34,7 @@ import {
   type DiyLesson,
 } from "@/data/kendin-yap";
 import { getArizaBySlug } from "@/data/arizalar";
+import { TEN_CRITICAL_SPARES } from "@/data/bagaj-listesi";
 import { cn, normalizeTR } from "@/lib/utils";
 
 const STORAGE_KEY = "kia-besta-diy-progress-v1";
@@ -327,7 +328,7 @@ export function KendinYapClient() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 print:space-y-0">
       {/* Top Progress & Print Strip */}
       <section
         aria-label="Öğrenme ilerlemesi"
@@ -343,7 +344,7 @@ export function KendinYapClient() {
               {`${learnedCount} / ${DIY_LESSONS.length} BECERİ ÖĞRENİLDİ`}
             </span>
             <p className="text-xs font-medium text-[#090C1D] sm:text-sm">
-              Öğrendiğin veya ustaya videoya çektirdiğin maddeleri işaretle — cihazında saklanır.
+              Öğrendiğin veya ustada videoya çektiğin maddeleri işaretle — cihazında saklanır.
             </p>
           </div>
 
@@ -409,6 +410,7 @@ export function KendinYapClient() {
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
+            aria-pressed={activeCat === "all"}
             onClick={() => setActiveCat("all")}
             className={cn(
               "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all active:scale-[0.98]",
@@ -427,6 +429,7 @@ export function KendinYapClient() {
               <button
                 key={catKey}
                 type="button"
+                aria-pressed={isActive}
                 onClick={() => setActiveCat(catKey)}
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all active:scale-[0.98]",
@@ -498,10 +501,10 @@ export function KendinYapClient() {
       <section className="hidden space-y-2 print:block">
         <div className="border-b-2 border-[#E8E8E8] pb-1.5">
           <p className="font-mono text-[9px] font-bold uppercase tracking-[0.06em] text-[#6647F0]">
-            1994 KİA BESTA 2.2 DİZEL (MAZDA R2) • USTADAN EĞİTİM &amp; VİDEO ÇEKİM LİSTESİ
+            1994 KIA BESTA 2.2 DİZEL (MAZDA R2) • USTADAN EĞİTİM &amp; VİDEO ÇEKİM LİSTESİ
           </p>
           <h2 className="mt-0.5 font-display text-base font-extrabold text-[#090C1D]">
-            Ustaya Öğrettireceğim {DIY_LESSONS.length} Temel İşlem
+            Ustadan Öğreneceğim {DIY_LESSONS.length} Temel İşlem
           </h2>
           <p className="text-[10px] text-[#646464]">
             Her maddeyi ustayla birlikte yapıp telefona videoya çek, yanındaki kutuyu işaretle.
@@ -661,7 +664,7 @@ export function KendinYapClient() {
                           isLearned ? "text-[#00C07A]" : "text-[#838383]"
                         )}
                       />
-                      {isLearned ? "Öğrendim ✓" : "Öğrendim"}
+                      Öğrendim
                     </button>
 
                     <button
@@ -778,7 +781,7 @@ export function KendinYapClient() {
                         </span>
                         <div>
                           <p className="font-mono text-[11px] font-bold uppercase tracking-[0.05em] text-[#6647F0]">
-                            USTAYA VİDEODA NE ÇEKTİR &amp; NEYİ SOR?
+                            USTAYA NEYİ SOR &amp; VİDEOYA ÇEK?
                           </p>
                           <p className="mt-1 text-xs leading-relaxed text-[#202020] sm:text-sm">
                             &ldquo;{lesson.mechanicVideoPrompt}&rdquo;
@@ -813,7 +816,7 @@ export function KendinYapClient() {
                         href="/bagaj-listesi#yolda-birakmayacak-10-parca"
                         className="inline-flex items-center gap-1.5 rounded-full border border-[#A7F3D0] bg-[#ECFDF5] px-3 py-1 text-xs font-bold text-[#047857] transition-colors hover:border-[#00C07A] hover:bg-white"
                       >
-                        Bagaj 10 Kritik Parça
+                        Bagaj {TEN_CRITICAL_SPARES.length} Kritik Parça
                         <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                       <Link
@@ -846,9 +849,9 @@ export function KendinYapClient() {
             Bunları Kendin Kurcalama — Ustaya Bırak
           </h2>
           <p className="max-w-3xl text-sm text-[#7F1D1D] print:text-[10px] print:leading-snug">
-            Kendi işini görmek harikadır ama bu 4 işte yapılacak tek bir hata motoru veya can
-            güvenliğini riske atar. Sadece doğru parçayı kendi kodunla alıp tecrübeli ustaya
-            taktır.
+            Kendi işini görmek harikadır ama bu {USTAYA_BIRAK_ITEMS.length} işte yapılacak tek bir
+            hata motoru veya can güvenliğini riske atar. Sadece doğru parçayı kendi kodunla alıp
+            tecrübeli ustaya taktır.
           </p>
         </div>
 

@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Compass, PackageCheck, Wrench } from "lucide-react";
 import { DiagnosticWizard } from "@/components/diagnostic-wizard";
+import { ARIZALAR } from "@/data/arizalar";
 import { MUADIL_PARCALAR } from "@/data/muadil-parcalar";
-import { SITE_URL } from "@/data/site";
+import { DEFAULT_OG_IMAGE, SITE_OG_NAME, SITE_URL } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "3 Soruda Arıza Bul — 1994 Kia Besta 2.2 Dizel Teşhis Akışı",
@@ -18,12 +19,21 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/ariza-bul" },
   openGraph: {
+    siteName: SITE_OG_NAME,
     title: "3 Soruda Arıza Bul — 1994 Kia Besta 2.2 Dizel Teşhis Akışı",
     description:
       "Yolda veya park hâlinde ne olduğunu bilmiyorsan 3 basit soruyu yanıtla, doğrudan doğru çözüm sayfasına ulaş.",
     url: `${SITE_URL}/ariza-bul`,
     type: "website",
     locale: "tr_TR",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "3 Soruda Arıza Bul — 1994 Kia Besta 2.2 Dizel Teşhis Akışı",
+    description:
+      "Yolda veya park hâlinde ne olduğunu bilmiyorsan 3 basit soruyu yanıtla, doğrudan doğru çözüm sayfasına ulaş.",
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 
@@ -66,7 +76,7 @@ export default function ArizaBulPage() {
           </Link>
 
           <span className="inline-flex rounded-full border-2 border-[#2A2A2A] bg-white px-4 py-1 text-xs font-bold text-[#090C1D]">
-            12 Arıza • 3 Adım
+            {ARIZALAR.length} Arıza • 3 Adım
           </span>
         </div>
 
@@ -97,7 +107,7 @@ export default function ArizaBulPage() {
             <div className="flex items-center gap-2">
               <Wrench className="h-4 w-4 text-[#0091FF]" />
               <h2 className="font-display text-base font-extrabold text-[#090C1D]">
-                Tüm 12 Belirti İndeksi
+                Tüm {ARIZALAR.length} Belirti İndeksi
               </h2>
             </div>
             <p className="text-xs leading-relaxed text-[#646464]">

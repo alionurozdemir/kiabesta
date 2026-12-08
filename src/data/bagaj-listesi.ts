@@ -211,9 +211,9 @@ export const TEN_CRITICAL_SPARES: CriticalSpareCard[] = [
     linkedIds: ["sp-8"],
     copyCodes: [
       { label: "11V", code: "NGK Y-701J" },
+      { label: "10.5V Erken", code: "NGK Y-107R" },
       { label: "11V", code: "Bosch 0 250 202 089" },
       { label: "11V", code: "BERU GN 005" },
-      { label: "10.5V Erken", code: "NGK Y-107R" },
       { label: "OEM", code: "0K710-18-140" },
     ],
     mechanicNote:
@@ -227,16 +227,16 @@ export const TEN_CRITICAL_SPARES: CriticalSpareCard[] = [
     number: 10,
     id: "acil-tamir-sivi-seti",
     title: "Acil Tamir & Sıvı Seti",
-    subtitle: "Kelepçe, Epoksi, Silikon Bant, 16 mm Ek & 5L Saf Su + 1.5L Antifriz",
+    subtitle: "Kelepçe, Epoksi, Silikon Bant, 16 mm Ek & 5 L Saf Su + 1.5 L Antifriz",
     image: "/images/bagaj_emergency_kit.jpg",
     fitmentStatus: "birebir",
     linkedIds: ["sp-4", "sp-14", "sp-15", "sp-16", "sp-17", "sp-18"],
     copyCodes: [
-      { label: "Epoksi", code: "Sun-Fix 100g Epoksi" },
+      { label: "Epoksi", code: "Sun-Fix 100 g Epoksi" },
       { label: "Bant", code: "Tesa 4600 Silikon Bant" },
       { label: "Kalorifer", code: "16 mm Metal Ek Boru" },
       { label: "Kelepçe", code: "Worldforce 40'lı Kelepçe" },
-      { label: "Sıvı", code: "5L Saf Su + 1.5L Antifriz" },
+      { label: "Sıvı", code: "5 L Saf Su + 1.5 L Antifriz" },
     ],
     mechanicNote:
       "16 mm ek boru, paslanmaz kelepçe, epoksi macun ve saf suyum bagajda hazır — geçici yama veya kalorifer iptali hemen yapılır.",
@@ -253,7 +253,7 @@ export const SPARE_PART_GROUPS: ChecklistGroup[] = [
     title: "HARARET & KAYIŞ YEDEKLERİ",
     theme: "red",
     items: [
-      { id: "sp-1", text: "**Radyatör Kapağı (0.9 Bar):** `Gates RC124` / Mobis (`1.1 bar` alma)" },
+      { id: "sp-1", text: "**Radyatör Kapağı (0.9 Bar):** `Gates RC124` / Mobis (`1.1 Bar` alma)" },
       { id: "sp-2", text: "**Çift Kapaklı Termostat (88°C):** `Tama WW54EM-88A` (`0K710-15-171`) + conta" },
       { id: "sp-3", text: "**Vantilatör (Şarj) Kayışı:** `AVX13x1125` (`Gates 6475MC` / `Dayco` / `Bando 13x1125` — çiftse 2 ad.)" },
       { id: "sp-19", text: "**Radyatör Hortumları (Üst & Alt):** Üst `İbraş 20805` (`0K710-15-186`) + Alt `İbraş 20803` / `Kautek KI-RH007` (`0K743-15-185B` — !!`0K71E/F` 2.7 içindir, alma!!)" },
@@ -265,10 +265,10 @@ export const SPARE_PART_GROUPS: ChecklistGroup[] = [
     title: "YAKIT & ELEKTRİK YEDEKLERİ",
     theme: "amber",
     items: [
-      { id: "sp-5", text: "**Mazot Filtresi:** `Filtron PP 922` / `Mann WK 920/3`" },
+      { id: "sp-5", text: "**Mazot Filtresi:** `Filtron PP 922` / `MANN WK 920/3`" },
       { id: "sp-6", text: "**Mazot El Pompası:** `Valeo MFP101` / `0K70A-23-550A` + `1 m` `8 mm` hortum" },
-      { id: "sp-7", text: "**12V Stop Müşürü:** `Bosch 0330001015`" },
-      { id: "sp-8", text: "**Kızdırma Bujisi:** `11V` `NGK Y-701J` / `Bosch 0 250 202 089` veya erken seri `10.5V` `NGK Y-107R (1229)` (eski voltajı teyit et — !!`7V` alma!!)" },
+      { id: "sp-7", text: "**12V Stop Müşürü:** `Bosch 0 330 001 015`" },
+      { id: "sp-8", text: "**Kızdırma Bujisi (en az 2 ad.):** `11V` `NGK Y-701J` / `Bosch 0 250 202 089` veya erken seri `10.5V` `NGK Y-107R (1229)` (eski voltajı teyit et — !!`7V` alma!!)" },
       { id: "sp-9", text: "**Sigortalar:** `Mega Oto` 100'lü bıçak seti + `50A/60A` ana sigorta" },
     ],
   },
@@ -292,7 +292,7 @@ export const SPARE_PART_GROUPS: ChecklistGroup[] = [
       { id: "sp-15", text: "**Metal Epoksi Macun:** `Sun-Fix` 2 bileşenli macun (`100 g`)" },
       { id: "sp-16", text: "**Kalorifer Ek Borusu:** `16 mm` metal hortum ek borusu (rekor)" },
       { id: "sp-17", text: "**Hortum Kelepçeleri:** `Worldforce` 40'lı paslanmaz set (`12–50 mm`)" },
-      { id: "sp-18", text: "**Temizlik & Sabitleme:** Balata spreyi + `4.8 mm+` kalın cırt + `1.5 mm` tel" },
+      { id: "sp-18", text: "**Temizlik & Sabitleme:** Balata spreyi + pas sökücü + `4.8 mm+` kalın cırt + `1.5 mm` tel" },
     ],
   },
 ];
@@ -307,7 +307,7 @@ export const TOOL_MODULE_GROUPS: ChecklistGroup[] = [
       { id: "tl-1", text: "`İzeltaş 0320 / 0330` 12 Parça Rulo Bez Kombine Anahtar (`8–24 mm`)" },
       { id: "tl-2", text: "**Ekstra `14 mm` Kombine:** Arka şaft flanşını karşılıklı tutmak için" },
       { id: "tl-3", text: "**`24 mm` İnce Açık Ağız:** Dar alandaki stop müşürünü sökmek için" },
-      { id: "tl-4", text: "**`7 mm` + `8/10 mm` Yıldız:** Kızdırma M4 barası ve debriyaj memesi için" },
+      { id: "tl-4", text: "**`7 mm` + `8/10 mm` Yıldız + `10 mm` Rekor Anahtarı:** Kızdırma M4 barası, debriyaj memesi ve konik rekor için" },
     ],
   },
   {

@@ -14,7 +14,7 @@ export const TECH_SPEC_CARDS: TechSpecCard[] = [
       { label: "Motor Kodu", value: "**Mazda R2** • `2184 cc` 4 Sil. SOHC 8V Atmosferik Dizel" },
       { label: "Ateşleme Sırası", value: "`1 – 3 – 4 – 2`" },
       { label: "Rölanti Devri", value: "`725 – 750 RPM`" },
-      { label: "Sübap (Soğuk)", value: "Emme `0.25 mm` | Egzoz `0.35 mm`" },
+      { label: "Supap (Soğuk)", value: "Emme `0.25 mm` | Egzoz `0.35 mm`" },
       { label: "Triger Kayışı", value: "`164 Diş × 25.4 mm` (`ContiTech CT532` / `Gates 5300XS`)" },
       { label: "Kızdırma Bujisi", value: "`11V` `NGK Y-701J` / `Bosch 0 250 202 089` • Erken `10.5V` `NGK Y-107R` (`12 mm` / `M4=7 mm`)" },
       { label: "Marş / Akü", value: "Marş `12V 9 Diş` | Akü `12V 90–100 Ah`" },
@@ -22,7 +22,7 @@ export const TECH_SPEC_CARDS: TechSpecCard[] = [
   },
   {
     id: "sivilar",
-    title: "SIVI KAPASİTELERİ & VİSKOZİTE",
+    title: "SIVI KAPASİTELERİ & YAĞ NUMARALARI",
     theme: "red",
     rows: [
       { label: "Motor Yağı", value: "**`5.8 – 6.5 L`** • `15W-40` (API CF-4/CI-4)" },
@@ -78,10 +78,10 @@ export const TECH_SPEC_CARDS: TechSpecCard[] = [
     title: "ÖN DÜZEN (ROT / KAMBER / KASTER)",
     theme: "emerald",
     rows: [
-      { label: "Toplam Rot (Toe)", value: "**`0°00' – +0°38'`** (`0 – +3.8 mm` Toe-in)" },
+      { label: "Toplam Rot (Toe)", value: "**`0°00' – +0°38'`** (`0 – +3.8 mm` içe kapanık)" },
       { label: "Kamber (Camber)", value: "**`0°00' ± 0°30'`**" },
       { label: "Kaster (Caster)", value: "**`+3°20' – +4°10'`**" },
-      { label: "Tahrik Tipi", value: "Arkadan İtişli (RWD) — 2 Parçalı Şaft" },
+      { label: "Çekiş Tipi", value: "Arkadan İtişli (RWD) — 2 Parçalı Şaft" },
       { label: "Çekici Kuralı", value: "Kayar kasa / arka teker havada; yerde `4× 14 mm` flanş sök" },
     ],
   },

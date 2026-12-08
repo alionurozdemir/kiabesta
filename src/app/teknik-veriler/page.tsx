@@ -4,14 +4,46 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, PackageCheck } from "lucide-react";
 import { RichText } from "@/components/rich-text";
 import { MUADIL_PARCALAR } from "@/data/muadil-parcalar";
+import {
+  BOOKLET_PAGE_MAP,
+  DEFAULT_OG_IMAGE,
+  SITE_OG_NAME,
+  SITE_URL,
+} from "@/data/site";
 import { TECH_SPEC_CARDS, type TechSpecCard } from "@/data/teknik-veriler";
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "1994 Kia Besta 2.2 Dizel (Mazda R2) Teknik Veriler, Yağ, Kayış ve PSI",
   description:
     "1994 Kia Besta 2.2 Dizel Mazda R2 motor yağı kapasitesi (15W-40), yağ filtresi (MANN W 811/80, Filtron OP 617, W 1114/80), mazot filtresi (Filtron PP 922), AVX13x1125 kayış, lastik basıncı ve ön düzen (rot) değerleri.",
+  keywords: [
+    "Kia Besta teknik veriler",
+    "Kia Besta motor yağı kapasitesi",
+    "Kia Besta lastik basıncı PSI",
+    "Kia Besta rot ayarları",
+    "Mazda R2 supap ayarı",
+    "Kia Besta yağ filtresi",
+    "Kia Besta kayış ölçüsü",
+  ],
   alternates: { canonical: "/teknik-veriler" },
+  openGraph: {
+    siteName: SITE_OG_NAME,
+    title: "1994 Kia Besta 2.2 Dizel (Mazda R2) Teknik Veriler, Yağ, Kayış ve PSI",
+    description:
+      "Mazda R2 motor için doğrulanmış yağ kapasiteleri, filtre ve kayış kodları, lastik PSI ve ön düzen (rot) değerleri.",
+    url: `${SITE_URL}/teknik-veriler`,
+    type: "website",
+    locale: "tr_TR",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "1994 Kia Besta 2.2 Dizel (Mazda R2) Teknik Veriler",
+    description:
+      "Mazda R2 motor için doğrulanmış yağ kapasiteleri, filtre ve kayış kodları, lastik PSI ve ön düzen değerleri.",
+    images: [DEFAULT_OG_IMAGE.url],
+  },
 };
 
 const CARD_THEME: Record<TechSpecCard["theme"], { dot: string; pill: string }> = {
@@ -24,8 +56,31 @@ const CARD_THEME: Record<TechSpecCard["theme"], { dot: string; pill: string }> =
 };
 
 export default function TeknikVerilerPage() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Kia Besta 2.2 Rehber",
+        item: SITE_URL,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Teknik Veriler",
+        item: `${SITE_URL}/teknik-veriler`,
+      },
+    ],
+  };
+
   return (
     <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="flex flex-col justify-between gap-5 border-b border-[#E8E8E8] pb-6 sm:flex-row sm:items-end">
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-2">
@@ -37,7 +92,7 @@ export default function TeknikVerilerPage() {
               Belirti İndeksine Dön
             </Link>
             <span className="inline-flex rounded-full border-2 border-[#2A2A2A] bg-white px-4 py-1 text-xs font-bold text-[#090C1D]">
-              Sayfa 16
+              Sayfa {BOOKLET_PAGE_MAP.teknikKart}
             </span>
           </div>
 
@@ -114,7 +169,7 @@ export default function TeknikVerilerPage() {
           <PackageCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#00C07A]" />
           <div>
             <p className="font-display text-base font-extrabold text-[#090C1D]">
-              Tüm {MUADIL_PARCALAR.length} Kalem OEM, Muadil Kodlar ve Donör Araçlar
+              Tüm {MUADIL_PARCALAR.length} Kalem OEM, Muadil Kodlar ve Ortak Araçlar
             </p>
             <p className="text-xs text-[#047857]">
               Parçacıda tek tıkla kopyalamak ve yanlış parça tuzaklarını görmek için Muadil Parça Tablosunu aç.

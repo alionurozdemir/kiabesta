@@ -12,12 +12,17 @@ import {
 } from "lucide-react";
 import { MuadilParcalarClient } from "@/components/muadil-parcalar-client";
 import { FITMENT_META, MUADIL_PARCALAR } from "@/data/muadil-parcalar";
-import { SITE_URL } from "@/data/site";
+import {
+  BOOKLET_PAGE_MAP,
+  DEFAULT_OG_IMAGE,
+  SITE_OG_NAME,
+  SITE_URL,
+} from "@/data/site";
 
 export const metadata: Metadata = {
   title: "1994 Kia Besta 2.2 Dizel (Mazda R2) Muadil Parça Tablosu",
   description:
-    `1994 Kia Besta 2.2 Dizel (Mazda R2 / E2200) için katalog teyitli ${MUADIL_PARCALAR.length} kalem muadil parça tablosu: OEM, MANN, Filtron, GMB, NGK, Valeo, Brembo kodları, ortak donör araçlar ve yanlış parça uyarıları.`,
+    `1994 Kia Besta 2.2 Dizel (Mazda R2 / E2200) için katalog teyitli ${MUADIL_PARCALAR.length} kalem muadil parça tablosu: OEM, MANN, Filtron, GMB, NGK, Valeo, Brembo kodları, ortak araçlar ve yanlış parça uyarıları.`,
   keywords: [
     "Kia Besta muadil parça",
     "1994 Kia Besta parça kodları",
@@ -31,12 +36,21 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/muadil-parcalar" },
   openGraph: {
+    siteName: SITE_OG_NAME,
     title: "1994 Kia Besta 2.2 Dizel (Mazda R2) Muadil Parça Tablosu",
     description:
-      `${MUADIL_PARCALAR.length} kritik parça için doğrulanmış OEM & muadil kodları, donör araçlar ve sanayide sık yapılan yanlış parça uyarıları.`,
+      `${MUADIL_PARCALAR.length} kritik parça için doğrulanmış OEM & muadil kodları, ortak araçlar ve sanayide sık yapılan yanlış parça uyarıları.`,
     url: `${SITE_URL}/muadil-parcalar`,
     type: "website",
     locale: "tr_TR",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "1994 Kia Besta 2.2 Dizel (Mazda R2) Muadil Parça Tablosu",
+    description:
+      `${MUADIL_PARCALAR.length} kritik parça için doğrulanmış OEM & muadil kodları, ortak araçlar ve yanlış parça uyarıları.`,
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 
@@ -93,12 +107,12 @@ export default function MuadilParcalarPage() {
         </span>
 
         <h1 className="font-display text-3xl font-extrabold tracking-[-0.035em] text-[#090C1D] sm:text-4xl">
-          Muadil Parça &amp; Donör Araç Tablosu
+          Muadil Parça &amp; Ortak Araçlar Tablosu
         </h1>
         <p className="max-w-3xl text-base leading-relaxed text-[#646464]">
           1994 Kia Besta 2.2 Dizel (Mazda R2 SOHC 8V, arkadan itişli) için katalog ölçüleriyle
-          birebir doğrulanmış OEM kodları, Türkiye&apos;de bulunan muadiller, ortak donör araçlar
-          ve sanayide sık karıştırılan yanlış parça uyarıları.
+          birebir doğrulanmış OEM kodları, Türkiye&apos;de bulunan muadiller, ortak araçlar ve
+          sanayide sık karıştırılan yanlış parça uyarıları.
         </p>
       </div>
 
@@ -179,11 +193,11 @@ export default function MuadilParcalarPage() {
             <div className="flex items-center gap-2">
               <Gauge className="h-4 w-4 text-[#6647F0]" />
               <h2 className="font-display text-base font-extrabold text-[#090C1D]">
-                Hızlı Teknik Veriler (Sayfa 16)
+                Hızlı Teknik Veriler (Sayfa {BOOKLET_PAGE_MAP.teknikKart})
               </h2>
             </div>
             <p className="text-xs leading-relaxed text-[#646464]">
-              Motor yağı kapasitesi, sıvı viskoziteleri, lastik PSI ve ön düzen (rot) değerleri.
+              Motor yağı kapasitesi, yağ numaraları, lastik PSI ve ön düzen (rot) değerleri.
             </p>
           </div>
           <span className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full border border-[#D4D4D4] bg-white px-3.5 py-1 text-xs font-bold text-[#090C1D] group-hover:border-[#6647F0] group-hover:text-[#6647F0]">

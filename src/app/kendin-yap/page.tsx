@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ClipboardCheck, GraduationCap, Video } from "lucide-react";
 import { KendinYapClient } from "@/components/kendin-yap-client";
+import { TEN_CRITICAL_SPARES, TOOL_MODULE_GROUPS } from "@/data/bagaj-listesi";
 import { DIY_LESSONS } from "@/data/kendin-yap";
-import { SITE_URL } from "@/data/site";
+import { DEFAULT_OG_IMAGE, SITE_OG_NAME, SITE_URL } from "@/data/site";
 
 export const metadata: Metadata = {
   title: `Kendin Yap / Ustadan Öğren — 1994 Kia Besta 2.2 Dizel (${DIY_LESSONS.length} Temel Beceri)`,
@@ -23,12 +24,21 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/kendin-yap" },
   openGraph: {
+    siteName: SITE_OG_NAME,
     title: "Kendin Yap / Ustadan Öğren — 1994 Kia Besta 2.2 Dizel",
     description:
       `${DIY_LESSONS.length} temel tamiri bir kere ustadan öğrenip videoya çek; kilometre aralıkları, kopyalanabilir parça kodları ve yol kenarı adımlarıyla her şehirde kendi işini kendin çöz.`,
     url: `${SITE_URL}/kendin-yap`,
     type: "website",
     locale: "tr_TR",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Kendin Yap / Ustadan Öğren — 1994 Kia Besta 2.2 Dizel",
+    description:
+      `${DIY_LESSONS.length} temel tamiri bir kere ustadan öğrenip videoya çek; kilometre aralıkları ve yol kenarı adımlarıyla her şehirde kendi işini kendin çöz.`,
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 
@@ -67,7 +77,7 @@ export default function KendinYapPage() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 print:max-w-none print:space-y-4 print:px-2 print:py-2">
+    <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 print:max-w-none print:space-y-0 print:px-2 print:py-2">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -89,7 +99,7 @@ export default function KendinYapPage() {
           </Link>
 
           <span className="inline-flex rounded-full border-2 border-[#2A2A2A] bg-white px-4 py-1 text-xs font-bold text-[#090C1D]">
-            {DIY_LESSONS.length} Temel Beceri • DEHB Dostu
+            {DIY_LESSONS.length} Temel Beceri • Adım Adım
           </span>
         </div>
 
@@ -102,13 +112,12 @@ export default function KendinYapPage() {
           En Az Ustaya Giderek Kendi İşini Çözme Rehberi
         </h1>
         <p className="max-w-3xl text-base leading-relaxed text-[#646464]">
-          Her küçük arızada çekiciye ve işçiliğe para bayılmak yerine bu{" "}
+          Her arızada çekici ve işçilik ödemek yerine bu{" "}
           <strong className="font-semibold text-[#090C1D]">
             {DIY_LESSONS.length} temel işlemi
           </strong>{" "}
-          bir kere
-          ustadan öğrenip videoya çek. Hangi şehre gidersen git, nerede yolda kalırsan kal neyi
-          kaç kilometrede değiştireceğini ve nasıl yapacağını elinin altında tut.
+          bir kere ustadan öğrenip videoya çek. Hangi şehre gidersen git, nerede yolda kalırsan kal
+          neyi kaç kilometrede değiştireceğini ve nasıl yapacağını elinin altında tut.
         </p>
 
         {/* Quick 1-Line Workshop Video Tip */}
@@ -132,11 +141,11 @@ export default function KendinYapPage() {
           <ClipboardCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#00C07A]" />
           <div>
             <h2 className="font-display text-base font-extrabold text-[#090C1D]">
-              Bu İşlemlerde Gereken 10 Kritik Parçayı Bagajda Hazır Tut
+              Bu İşlemlerde Gereken {TEN_CRITICAL_SPARES.length} Kritik Parçayı Bagajda Hazır Tut
             </h2>
             <p className="mt-0.5 text-xs leading-relaxed text-[#047857]">
-              Birebir kopyalanabilir parça kodları, basılabilir bagaj posteri ve 4 modüllü takım
-              çantası kontrol listesi.
+              Birebir kopyalanabilir parça kodları, basılabilir bagaj posteri ve{" "}
+              {TOOL_MODULE_GROUPS.length} modüllü takım çantası kontrol listesi.
             </p>
           </div>
         </div>
@@ -144,7 +153,7 @@ export default function KendinYapPage() {
           href="/bagaj-listesi"
           className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border-2 border-[#00C07A] bg-white px-4 py-1.5 text-xs font-bold text-[#047857] transition-colors hover:bg-[#ECFDF5]"
         >
-          10 Parça Listesini Aç
+          {TEN_CRITICAL_SPARES.length} Parça Listesini Aç
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </section>

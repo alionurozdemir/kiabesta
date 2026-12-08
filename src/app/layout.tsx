@@ -3,7 +3,14 @@ import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { SITE_NAME, SITE_URL } from "@/data/site";
+import {
+  BOOKLET_PAGES,
+  DEFAULT_OG_IMAGE,
+  SITE_NAME,
+  SITE_OG_NAME,
+  SITE_URL,
+} from "@/data/site";
+import { ARIZALAR } from "@/data/arizalar";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin", "latin-ext"],
@@ -68,25 +75,18 @@ export const metadata: Metadata = {
     type: "website",
     locale: "tr_TR",
     url: SITE_URL,
-    siteName: "Kia Besta 2.2 Türkçe Rehber",
+    siteName: SITE_OG_NAME,
     title: SITE_NAME,
     description:
-      "1994 Kia Besta 2.2 Dizel (Mazda R2) için yol kenarı 12 acil arıza çözümü, gerçek parça kodları, teknik veriler ve ücretsiz A5 baskı PDF.",
-    images: [
-      {
-        url: "/images/cover_besta_illustration.png",
-        width: 1408,
-        height: 768,
-        alt: "1994 Kia Besta 2.2 Dizel teknik çizimi",
-      },
-    ],
+      `1994 Kia Besta 2.2 Dizel (Mazda R2) için yol kenarı ${ARIZALAR.length} acil arıza çözümü, gerçek parça kodları, teknik veriler ve ücretsiz ${BOOKLET_PAGES} sayfa A5 baskı PDF.`,
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_NAME,
     description:
       "1994 Kia Besta 2.2 Dizel (Mazda R2) Türkçe arıza teşhis, yedek parça kodları ve teknik bakım rehberi.",
-    images: ["/images/cover_besta_illustration.png"],
+    images: [DEFAULT_OG_IMAGE.url],
   },
   robots: {
     index: true,
@@ -111,8 +111,16 @@ export default function RootLayout({
       className={`${jakarta.variable} ${inter.variable} ${jetbrains.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-white text-[#090C1D]">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:border-2 focus:border-[#2A2A2A] focus:bg-white focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-[#090C1D]"
+        >
+          İçeriğe atla
+        </a>
         <SiteHeader />
-        <main className="flex-1">{children}</main>
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
         <SiteFooter />
       </body>
     </html>

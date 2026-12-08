@@ -14,7 +14,7 @@ import {
   Wrench,
   X,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PDF_HREF } from "@/data/site";
 import { cn } from "@/lib/utils";
 
@@ -31,6 +31,15 @@ const NAV_ITEMS = [
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#E8E8E8] bg-white/95 backdrop-blur-md print:hidden">
@@ -89,7 +98,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            aria-label="Menüyü aç"
+            aria-label={open ? "Menüyü kapat" : "Menüyü aç"}
             aria-expanded={open}
             className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E8E8E8] bg-white text-[#202020] lg:hidden"
           >

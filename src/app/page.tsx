@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Download, CheckCircle2 } from "lucide-react";
 import { DiagnosticWizard } from "@/components/diagnostic-wizard";
+import { RichText } from "@/components/rich-text";
 import { SymptomFinder } from "@/components/symptom-finder";
 import {
   Accordion,
@@ -9,9 +10,28 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { TEN_CRITICAL_SPARES, TOOL_MODULE_GROUPS } from "@/data/bagaj-listesi";
 import { DIY_LESSONS } from "@/data/kendin-yap";
 import { MUADIL_PARCALAR } from "@/data/muadil-parcalar";
-import { HOMEPAGE_FAQS, PDF_HREF, SITE_NAME, SITE_URL, VEHICLE_SPECS } from "@/data/site";
+import {
+  BOOKLET_PAGES,
+  BOOKLET_PAGE_MAP,
+  HOMEPAGE_FAQS,
+  PDF_HREF,
+  SITE_NAME,
+  SITE_URL,
+  VEHICLE_SPECS,
+} from "@/data/site";
+
+function stripRich(text: string): string {
+  return text
+    .replaceAll("**", "")
+    .replaceAll("!!", "")
+    .replaceAll("`", "")
+    .replaceAll("\n", " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
 export default function HomePage() {
   const websiteJsonLd = {
@@ -32,7 +52,7 @@ export default function HomePage() {
       name: item.q,
       acceptedAnswer: {
         "@type": "Answer",
-        text: item.a,
+        text: stripRich(item.a),
       },
     })),
   };
@@ -57,7 +77,7 @@ export default function HomePage() {
               TORPİDO ACİL EL KİTAPÇIĞI
             </span>
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.07em] text-[#838383]">
-              TÜRKÇE AÇIK KAYNAK • 16 SAYFA A5 PDF
+              TÜRKÇE AÇIK KAYNAK • {BOOKLET_PAGES} SAYFA A5 PDF
             </span>
           </div>
 
@@ -146,7 +166,7 @@ export default function HomePage() {
               </h3>
             </div>
             <p className="mt-1.5 text-sm text-[#646464]">
-              {MUADIL_PARCALAR.length} parça için OEM, MANN/Filtron/GMB kodları, donör araçlar ve
+              {MUADIL_PARCALAR.length} parça için OEM, MANN/Filtron/GMB kodları, ortak araçlar ve
               tuzak uyarıları.
             </p>
           </div>
@@ -164,16 +184,16 @@ export default function HomePage() {
             <div className="flex items-center gap-2">
               <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#00C07A]" />
               <h3 className="font-display text-lg font-extrabold tracking-[-0.02em] text-[#090C1D]">
-                Bagajdaki 10 Kritik Parça
+                Bagajdaki {TEN_CRITICAL_SPARES.length} Kritik Parça
               </h3>
             </div>
             <p className="mt-1.5 text-sm text-[#646464]">
-              Yolda bırakmayacak 10 parça, birebir kodlar, basılabilir poster ve 4 modüllü takım
-              listesi.
+              Yolda bırakmayacak {TEN_CRITICAL_SPARES.length} parça, birebir kodlar, basılabilir
+              poster ve {TOOL_MODULE_GROUPS.length} modüllü takım listesi.
             </p>
           </div>
           <span className="mt-4 inline-flex w-fit items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-[#00C07A] bg-white px-3 py-1 text-[11px] font-bold text-[#047857] xl:px-4 xl:text-xs">
-            10 Parça • Bagaj Listesi
+            {TEN_CRITICAL_SPARES.length} Parça • Bagaj Listesi
             <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
           </span>
         </Link>
@@ -190,8 +210,8 @@ export default function HomePage() {
               </h3>
             </div>
             <p className="mt-1.5 text-sm text-[#646464]">
-              {DIY_LESSONS.length} temel tamiri bir kere öğren; ustaya videoya çektireceğin eğitim
-              listesi ve km aralıkları.
+              {DIY_LESSONS.length} temel tamiri bir kere öğren; ustadan öğrenip videoya çekeceğin
+              eğitim listesi ve km aralıkları.
             </p>
           </div>
           <span className="mt-4 inline-flex w-fit items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-[#0091FF] bg-white px-3 py-1 text-[11px] font-bold text-[#0369A1] xl:px-4 xl:text-xs">
@@ -216,7 +236,7 @@ export default function HomePage() {
             </p>
           </div>
           <span className="mt-4 inline-flex w-fit items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-[#6647F0] bg-white px-3 py-1 text-[11px] font-bold text-[#6647F0] xl:px-4 xl:text-xs">
-            Sayfa 16 • Teknik Veriler
+            Sayfa {BOOKLET_PAGE_MAP.teknikKart} • Teknik Veriler
             <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
           </span>
         </Link>
@@ -241,7 +261,20 @@ export default function HomePage() {
                   {faq.q}
                 </AccordionTrigger>
                 <AccordionContent className="pb-4 text-sm leading-relaxed text-[#646464]">
-                  {faq.a}
+                  {faq.a.includes("\n") ? (
+                    <ul className="space-y-2">
+                      {faq.a.split("\n").map((line) => (
+                        <li key={line} className="flex items-start gap-2">
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#6647F0]" />
+                          <span>
+                            <RichText text={line} />
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <RichText text={faq.a} />
+                  )}
                 </AccordionContent>
               </AccordionItem>
             ))}

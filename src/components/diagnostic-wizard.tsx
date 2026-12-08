@@ -32,8 +32,14 @@ interface HistoryEntry {
 
 function formatSayfaDative(pageNum: number): string {
   const lastDigit = pageNum % 10;
+  if (lastDigit === 0) {
+    const tens = pageNum % 100;
+    if (tens === 20 || tens === 50) return `Sayfa ${pageNum}'ye Bak`;
+    if (tens === 70 || tens === 80 || tens === 0) return `Sayfa ${pageNum}'e Bak`;
+    return `Sayfa ${pageNum}'a Bak`;
+  }
   if (lastDigit === 6) return `Sayfa ${pageNum}'ya Bak`;
-  if (lastDigit === 9 || lastDigit === 0) return `Sayfa ${pageNum}'a Bak`;
+  if (lastDigit === 9) return `Sayfa ${pageNum}'a Bak`;
   if (lastDigit === 2 || lastDigit === 7) return `Sayfa ${pageNum}'ye Bak`;
   return `Sayfa ${pageNum}'e Bak`;
 }
@@ -94,7 +100,7 @@ export function DiagnosticWizard({ mode = "compact" }: { mode?: "compact" | "ful
     <section
       id="teshis-akisi"
       aria-label="3 soruda arıza bul teşhis akışı"
-      className="space-y-4"
+      className="scroll-mt-24 space-y-4"
     >
       {mode === "compact" && (
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">

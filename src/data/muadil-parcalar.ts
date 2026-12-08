@@ -115,7 +115,7 @@ export const FITMENT_META: Record<
     dotClass: "bg-[#D97706]",
     pillClass: "border-[#FDE68A] bg-[#FFFBEB] text-[#92400E]",
     description:
-      "1994 geçiş serisi, farklı kütük veya kaliper varyantı bulunur — eski parça ile ölçerek al.",
+      "1994 geçiş serisi, farklı kütük veya kaliper tipi bulunur — eski parça ile ölçerek al.",
   },
 };
 
@@ -152,7 +152,7 @@ export const MUADIL_PARCALAR: MuadilParca[] = [
       "Ford Econovan 2.0D",
     ],
     specs:
-      "`M20 × 1.5` diş • Ø `80–83 mm` • Boy `75 mm` • Conta Ø `55–57 / 63–65 mm` • `1.0 bar` bypass",
+      "`M20 × 1.5` diş • Ø `80–83 mm` • Boy `75 mm` • Conta Ø `55–57 / 63–65 mm` • `1.0 Bar` bypass",
     checkNote:
       "Eski filtrenin conta dış çapını ölç (`65 mm` ise bu satır, `98 mm` geniş flanşsa alttaki satır). Eski `MANN W 920/41` üretimden kalkmıştır.",
     trapWarning:
@@ -354,7 +354,7 @@ export const MUADIL_PARCALAR: MuadilParca[] = [
     specs:
       "Radyatör ağızları **`35 mm`** • Alt hortum **`32 mm`** kademeli • Şase altı metal boru bağlantılı • Paslanmaz kelepçe (`32–50 mm`) ile sıkılır",
     checkNote:
-      "Kıvrım açısı model yılına ve radyatör yönüne göre değişebilir — eski hortumu numune götürüp dirsek açısını ve şase no (VIN) uyumunu tezgahta teyit ederek al.",
+      "Kıvrım açısı model yılına ve radyatör yönüne göre değişebilir — eski hortumu numune götürüp dirsek açısını ve ruhsattaki şase no uyumunu tezgahta teyit ederek al.",
     trapWarning:
       "**`0K71E-15-186`**, **`0K71F-15-186`** ve **`0K71F-15-185`** kodları **2.7 Hi-Besta** içindir — 2.2 Mazda R2 motoruna dirsek ve çap olarak **uymaz**!",
     relatedArizaSlug: "su-hortumu-arka-kalorifer-patladi",
@@ -399,7 +399,7 @@ export const MUADIL_PARCALAR: MuadilParca[] = [
   {
     id: "hararet-musuru",
     name: 'Hararet Müşürü (3/8" GAS — 2 Pin)',
-    shortSpec: '3/8" GAS (BSP) diş • 2 Pin • 21 mm anahtar',
+    shortSpec: '3/8" boru dişi (GAS) • 2 Pin • 21 mm anahtar',
     category: "sogutma",
     fitment: "teyitli",
     oemCodes: [
@@ -424,7 +424,7 @@ export const MUADIL_PARCALAR: MuadilParca[] = [
       "Mazda B2200 (85–96)",
       "Mazda 323 / 626",
     ],
-    specs: '**`3/8" GAS (BSP)`** diş • **2 pin** • `21 mm` anahtar',
+    specs: '**`3/8" boru dişi (GAS)`** • **2 pin** • `21 mm` anahtar',
     checkNote:
       "Gösterge ibresinin tek pinli müşürü ile 2 pinli hararet anahtarını karıştırma; sökülen müşürün soketini kontrol et.",
     trapWarning:
@@ -518,7 +518,7 @@ export const MUADIL_PARCALAR: MuadilParca[] = [
   {
     id: "kizdirma-bujisi",
     name: "Kızdırma Bujisi — 4 Adet (11V / 10.5V)",
-    shortSpec: "11.0V (veya 10.5V) • M10 × 1.25 • Boy 84–86 mm",
+    shortSpec: "11.0V (veya 10.5V) • M10 × 1.25 • Boy 84–87 mm",
     category: "yakit-elektrik",
     fitment: "teyitli",
     oemCodes: [
@@ -534,13 +534,13 @@ export const MUADIL_PARCALAR: MuadilParca[] = [
       { brand: "Bosch", code: "0 250 202 089", note: "11V" },
       { brand: "BERU", code: "GN 005", note: "11V • 0 100 226 336" },
       { brand: "Denso", code: "DG-146", note: "11V" },
+      { brand: "NGK", code: "Y-107R", note: "10.5V erken • 1229" },
+      { brand: "HKT", code: "PZ-33", note: "10.5V erken" },
       { brand: "Japanparts", code: "CE-K00", note: "11V" },
       { brand: "Ashika", code: "01-0K-K00", note: "11V" },
       { brand: "Febi", code: "24917", note: "11V" },
       { brand: "Blue Print", code: "ADM51803", note: "11V" },
       { brand: "Delphi", code: "HDS394", note: "11V" },
-      { brand: "NGK", code: "Y-107R", note: "10.5V erken • 1229" },
-      { brand: "HKT", code: "PZ-33", note: "10.5V erken" },
     ],
     donors: [
       "Kia Besta 2.2D (92–03)",
@@ -550,11 +550,11 @@ export const MUADIL_PARCALAR: MuadilParca[] = [
       "Suzuki Vitara TD",
     ],
     specs:
-      "**`11.0V`** (veya `10.5V`) • **`M10 × 1.25`** • `12 mm` uzun lokma • Boy **`84–86 mm`** • Dalma **`22 mm`** • `M4` (`7 mm` bara) • Tork `15–20 Nm`",
+      "**`11.0V`** (veya `10.5V`) • **`M10 × 1.25`** • `12 mm` uzun lokma • Boy **`84–87 mm`** (`11V`: `84–86 mm`, `10.5V Y-107R`: `87 mm`) • Dalma **`22–22.5 mm`** • `M4` (`7 mm` bara) • Tork `15–20 Nm`",
     checkNote:
-      "Sökülen bujinin üstündeki voltaj damgasını (`11V` mi, `10.5V` mi), `M10 × 1.25` dişini ve `~85 mm` boyunu mutlaka karşılaştır.",
+      "Sökülen bujinin üstündeki voltaj damgasını (`11V` mi, `10.5V` mi), `M10 × 1.25` dişini ve `84–87 mm` boyunu mutlaka karşılaştır.",
     trapWarning:
-      "**7 Volt (`7V`) bujiler** (`Bosch 0 250 202 007`, `Denso DG-114`, `Beru GV705`) 11V/12V Besta'ya takılırsa ucu şişip silindir kapağında erir! Ayrıca **`Denso DG-211`** (`92 mm` / `32 mm` dalma), `NGK Y-112M1` (`70 mm`) ve `24V` bujiler **uymaz**!",
+      "**7 Volt (`7V`) bujiler** (`Bosch 0 250 202 007`, `Denso DG-114`, `BERU GV705`) 11V/12V Besta'ya takılırsa ucu şişip silindir kapağında erir! Ayrıca **`Denso DG-211`** (`92 mm` / `32 mm` dalma), `NGK Y-112M1` (`70 mm`) ve `24V` bujiler **uymaz**!",
     relatedArizaSlug: "soguk-havada-zor-calisiyor-kizdirma-bujisi",
   },
   {
@@ -573,10 +573,10 @@ export const MUADIL_PARCALAR: MuadilParca[] = [
       { brand: "Delphi", code: "7240-112" },
       { brand: "FAE", code: "73012" },
       { brand: "Meat & Doria", code: "9006" },
-      { brand: "Meyle", code: "100 130 0002" },
+      { brand: "MEYLE", code: "100 130 0002" },
     ],
     donors: [
-      "12V mekanik dağıtıcılı pompalı dizeller",
+      "12V mekanik dağıtıcı pompalı dizeller",
       "Hyundai H100 / Galloper",
       "VW 1.6D / 1.9D",
       "Renault Trafic",
@@ -670,7 +670,7 @@ export const MUADIL_PARCALAR: MuadilParca[] = [
       "Kia Besta 2.2D / Ceres (yağ hortumu)",
     ],
     specs:
-      "**`12V / 50A`** • Arka vakum pompalı • Tek kanallı `73.2 mm` kasnak • `PL09` 2 pin soket • Yağ hortumu `32.5 cm`",
+      "**`12V / 50A`** • Arka vakum pompalı • Tek kanallı `73.2 mm` kasnak • 2 pinli soket (`PL09`) • Yağ hortumu `32.5 cm`",
     checkNote:
       "Arka vakum pompası mil frezesi, yağ rekoru yönü ve 2 pinli soketi araç üstünden kıyasla.",
     trapWarning:
@@ -693,7 +693,7 @@ export const MUADIL_PARCALAR: MuadilParca[] = [
       { brand: "Blue Print", code: "ADM53611" },
       { brand: "TRW", code: "PJD138" },
       { brand: "Bosch", code: "0 986 AB8 806" },
-      { brand: "Sachs", code: "6283 600 484" },
+      { brand: "SACHS", code: "6283 600 484" },
       { brand: "Brembo", code: "E 30 019" },
       { brand: "Japanparts", code: "CY-391" },
       { brand: "Ashika", code: "85-03-391" },
@@ -702,7 +702,7 @@ export const MUADIL_PARCALAR: MuadilParca[] = [
       { brand: "TCIC", code: "CSC-112", note: "Kore/TR • 0S093-41-920 ile eşleştir" },
     ],
     donors: [
-      "Kia Besta 2.2D (1W)",
+      "Kia Besta 2.2D (92–03)",
       "Kia Sportage I (97–03)",
       "Mazda E2200 (88–04)",
       "Mazda B-Serisi (85–02)",
@@ -738,7 +738,7 @@ export const MUADIL_PARCALAR: MuadilParca[] = [
       { brand: "Blue Print", code: "ADG030129" },
     ],
     donors: [
-      "Kia Besta 2.2D (1W)",
+      "Kia Besta 2.2D (92–03)",
       "Asia Rocsta 2.2D (93–99)",
       "Kia Sportage I (94–03)",
       "Mazda E2200 (87–04 • 22 dişli)",
@@ -750,7 +750,7 @@ export const MUADIL_PARCALAR: MuadilParca[] = [
     checkNote:
       "Sökülen balatadaki göbek dişini (**22 diş**) ve çapı (**225 mm**) şanzıman inince mutlaka say!",
     trapWarning:
-      "**3 kritik tuzak:** Geç Mazda E2200 **`23 dişli`** balatası (`ADM53126` / `EXEDY MZD070U` / `R215-16-460`), küçük **`215 mm`** setler (`SACHS 3000 274 001` / `VALEO 801509`) ve 2.7 Dizel / Pregio **`240 mm`** seti **uymaz**!",
+      "**3 kritik tuzak:** Geç Mazda E2200 **`23 dişli`** balatası (`ADM53126` / `EXEDY MZD070U` / `R215-16-460`), küçük **`215 mm`** setler (`SACHS 3000 274 001` / `Valeo 801509`) ve 2.7 Dizel / Pregio **`240 mm`** seti **uymaz**!",
     relatedArizaSlug: "debriyaj-pedali-dipte-kaldi-vitese-gecmiyor",
   },
   {
@@ -812,10 +812,10 @@ export const MUADIL_PARCALAR: MuadilParca[] = [
       { brand: "Kore OEM", code: "0K71E-46-500E", note: "Korjap / Mobis 1995+" },
       { brand: "Kore OEM", code: "0K71E-46-600E", note: "Korjap / Mobis 1995+" },
     ],
-    donors: ["Kia Besta 2.2D (TB şase — üretim yılına göre)"],
+    donors: ["Kia Besta 2.2D (üretim yılına göre)"],
     specs: "İleri-geri (değiştirici) + sağa-sola (seçici) çift halat • Şanzıman ucu kilit segmanlı",
     checkNote:
-      "**1994 geçiş yılıdır:** Kore OEM veya yerli halat üreticilerinde `0K710` ile `0K71E` halat toplam boyu ve mafsal ucu farklı olabilir — şase no (VIN) ve sökülen halat boyunu ölçmeden sipariş verme!",
+      "**1994 geçiş yılıdır:** Kore OEM veya yerli halat üreticilerinde `0K710` ile `0K71E` halat toplam boyu ve mafsal ucu farklı olabilir — ruhsattaki şase no ve sökülen halat boyunu ölçmeden sipariş verme!",
     relatedArizaSlug: "vites-kolu-bosta-sallaniyor-vites-gecmiyor",
   },
   {

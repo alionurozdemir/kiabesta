@@ -73,6 +73,23 @@ function getServerSnapshot(): string {
   return EMPTY_JSON;
 }
 
+function subscribeHash(callback: () => void) {
+  window.addEventListener("hashchange", callback);
+  window.addEventListener("popstate", callback);
+  return () => {
+    window.removeEventListener("hashchange", callback);
+    window.removeEventListener("popstate", callback);
+  };
+}
+
+function getHashSnapshot(): string {
+  return window.location.hash.replace(/^#/, "");
+}
+
+function getServerHashSnapshot(): string {
+  return "";
+}
+
 const THEME_STYLES: Record<
   ChecklistGroup["theme"],
   { dot: string; pill: string; ring: string }
@@ -110,12 +127,20 @@ export function BagajChecklistClient() {
     getChecklistSnapshot,
     getServerSnapshot
   );
+  const activeHash = useSyncExternalStore(
+    subscribeHash,
+    getHashSnapshot,
+    getServerHashSnapshot
+  );
 
   const [viewMode, setViewMode] = useState<"detailed" | "poster">("detailed");
+  const [tabOverride, setTabOverride] = useState<string | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [copiedValue, setCopiedValue] = useState<string | null>(null);
   const [copyErrorValue, setCopyErrorValue] = useState<string | null>(null);
   const copyTimerRef = useRef<number | null>(null);
+  const activeTab =
+    tabOverride ?? (activeHash === "takim-cantasi" ? "takim-cantasi" : "yedek-parcalar");
 
   useEffect(() => {
     return () => {
@@ -294,7 +319,7 @@ export function BagajChecklistClient() {
   );
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 print:space-y-0">
       {/* Synced Top Progress Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] border border-[#A7F3D0] bg-[#ECFDF5] p-4 print:hidden">
         <div className="flex flex-wrap items-center gap-2.5">
@@ -312,7 +337,8 @@ export function BagajChecklistClient() {
             {`${partsDone + toolsDone} / ${totalItems} TOPLAM HAZIR`}
           </span>
           <p className="text-xs font-medium text-[#090C1D] sm:text-sm">
-            10 kritik kart ile alttaki detaylı liste birebir eşzamanlı kaydedilir.
+            {TEN_CRITICAL_SPARES.length} kritik karttaki işaretler alttaki detaylı listeyle
+            eşzamanlı kaydedilir.
           </p>
         </div>
 
@@ -331,8 +357,8 @@ export function BagajChecklistClient() {
       {/* 10 Critical Spares Visual Showcase */}
       <section
         id="yolda-birakmayacak-10-parca"
-        aria-label="Yolda bırakmayacak 10 kritik yedek parça"
-        className="print-bagaj-poster space-y-5 rounded-[24px] border border-[#E8E8E8] bg-[#F8F9FA] p-4 sm:p-6 print:space-y-2.5 print:border-0 print:bg-white print:p-0"
+        aria-label={`Yolda bırakmayacak ${TEN_CRITICAL_SPARES.length} kritik yedek parça`}
+        className="print-bagaj-poster scroll-mt-24 space-y-5 rounded-[24px] border border-[#E8E8E8] bg-[#F8F9FA] p-4 sm:p-6 print:space-y-2.5 print:border-0 print:bg-white print:p-0"
       >
         {/* Print-only Poster Masthead */}
         <div className="hidden items-center justify-between gap-4 border-b-2 border-[#E8E8E8] pb-2.5 print:flex">
@@ -345,11 +371,11 @@ export function BagajChecklistClient() {
                 MOTOR: 2.2 DİZEL (MAZDA R2)
               </span>
               <span className="rounded-full border border-[#A7F3D0] bg-[#ECFDF5] px-2.5 py-0.5 font-mono text-[9px] font-bold uppercase text-[#047857]">
-                10 KRİTİK YEDEK PARÇA
+                {TEN_CRITICAL_SPARES.length} KRİTİK YEDEK PARÇA
               </span>
             </div>
             <h2 className="mt-1 font-display text-lg font-extrabold tracking-[-0.03em] text-[#090C1D]">
-              1994 KİA BESTA (2.2 MAZDA R2) — YOLDA BIRAKMAYACAK 10 YEDEK PARÇA
+              1994 KIA BESTA (2.2 MAZDA R2) — YOLDA BIRAKMAYACAK {TEN_CRITICAL_SPARES.length} YEDEK PARÇA
             </h2>
             <p className="text-[10px] text-[#646464]">
               Uzun yol öncesi bagaj kontrolü için her kartın sağ üstündeki kutuyu işaretle. •
@@ -374,18 +400,18 @@ export function BagajChecklistClient() {
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BAE6FD] bg-[#EFF8FF] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[#0369A1]">
                 <span className="h-2 w-2 rounded-full bg-[#0091FF]" />
-                YOLDA BIRAKMAYACAK 10 KRİTİK PARÇA
+                YOLDA BIRAKMAYACAK {TEN_CRITICAL_SPARES.length} KRİTİK PARÇA
               </span>
               <span className="inline-flex items-center gap-1 rounded-full border border-[#E8E8E8] bg-white px-3 py-1 font-mono text-[11px] font-semibold text-[#646464]">
                 Ustaya Göster • Kodu Kopyala
               </span>
             </div>
             <h2 className="font-display text-2xl font-extrabold tracking-[-0.03em] text-[#090C1D]">
-              Bagajda Her Zaman Bulunması Gereken 10 Parça
+              Bagajda Her Zaman Bulunması Gereken {TEN_CRITICAL_SPARES.length} Parça
             </h2>
             <p className="max-w-xl text-sm leading-relaxed text-[#646464]">
-              Bu aracın parçaları her ilçede rafta bulunmaz. Bu 10 kalem bagajında olursa nerede
-              kalırsan kal en yakın tamirciye gidip{" "}
+              Bu aracın parçaları her ilçede rafta bulunmaz. Bu {TEN_CRITICAL_SPARES.length} kalem
+              bagajında olursa nerede kalırsan kal en yakın tamirciye gidip{" "}
               <strong className="font-semibold text-[#090C1D]">
                 &ldquo;parçam hazır, şunu takalım&rdquo;
               </strong>{" "}
@@ -722,6 +748,8 @@ export function BagajChecklistClient() {
                         key={chipKey}
                         type="button"
                         onClick={() => handleCopy(chipKey, c.code)}
+                        title={`Kopyala: ${c.code}`}
+                        aria-label={`${c.label} ${c.code} kodunu kopyala`}
                         className={cn(
                           "max-w-full rounded-full border px-2 py-0.5 font-mono text-[10px] font-bold leading-tight transition-colors print:px-1.5 print:text-[9px]",
                           isCopied
@@ -751,8 +779,12 @@ export function BagajChecklistClient() {
       </section>
 
       {/* Detailed Categorized Checklist Tabs (Synced with 10-Card Store) */}
-      <div className="print:hidden">
-        <Tabs defaultValue="yedek-parcalar" className="w-full">
+      <div id="takim-cantasi" className="scroll-mt-24 print:hidden">
+        <Tabs
+          value={activeTab}
+          onValueChange={(val) => setTabOverride(String(val))}
+          className="w-full"
+        >
           <TabsList className="h-auto w-full flex-wrap justify-start gap-2 rounded-full border border-[#E8E8E8] bg-[#F8F9FA] p-1.5 sm:w-fit">
             <TabsTrigger
               value="yedek-parcalar"

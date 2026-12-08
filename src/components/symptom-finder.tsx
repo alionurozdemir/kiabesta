@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { cn, normalizeTR } from "@/lib/utils";
 
 const FILTER_OPTIONS: { key: "all" | CategoryKey; label: string; dot?: string }[] = [
-  { key: "all", label: "Tümü (12)" },
+  { key: "all", label: `Tümü (${ARIZALAR.length})` },
   { key: "red", label: "Hararet", dot: "bg-[#DC2626]" },
   { key: "amber", label: "Çalışmıyor", dot: "bg-[#D97706]" },
   { key: "blue", label: "Vites / Şaft", dot: "bg-[#0091FF]" },
@@ -43,7 +43,7 @@ export function SymptomFinder() {
   }, [query, activeCat]);
 
   return (
-    <section id="belirti-indeksi" className="space-y-4">
+    <section id="belirti-indeksi" className="scroll-mt-24 space-y-4">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
           <p className="font-mono text-xs font-bold uppercase tracking-[0.07em] text-[#838383]">
@@ -62,6 +62,7 @@ export function SymptomFinder() {
               <button
                 key={opt.key}
                 type="button"
+                aria-pressed={isActive}
                 onClick={() => setActiveCat(opt.key)}
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all active:scale-[0.98]",
@@ -119,7 +120,7 @@ export function SymptomFinder() {
               }}
               className="mt-3 rounded-full border border-[#2A2A2A] bg-white px-4 py-1.5 text-xs font-bold text-[#090C1D]"
             >
-              Tüm 12 Arızayı Göster
+              Tüm {ARIZALAR.length} Arızayı Göster
             </button>
           </div>
         ) : (

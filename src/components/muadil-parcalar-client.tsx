@@ -133,7 +133,15 @@ export function MuadilParcalarClient() {
   const [activeArizaSlug, setActiveArizaSlug] = useState<string | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [copiedValue, setCopiedValue] = useState<string | null>(null);
+  const [copyErrorValue, setCopyErrorValue] = useState<string | null>(null);
   const copyTimerRef = useRef<number | null>(null);
+
+  const clearArizaFilter = useCallback(() => {
+    setActiveArizaSlug(null);
+    if (typeof window !== "undefined" && window.location.search.includes("ariza=")) {
+      window.history.replaceState(null, "", "/muadil-parcalar");
+    }
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -214,6 +222,7 @@ export function MuadilParcalarClient() {
     if (copied) {
       setCopiedKey(key);
       setCopiedValue(value);
+      setCopyErrorValue(null);
       if (copyTimerRef.current !== null) {
         window.clearTimeout(copyTimerRef.current);
       }
@@ -221,6 +230,16 @@ export function MuadilParcalarClient() {
         setCopiedKey(null);
         setCopiedValue(null);
       }, 1800);
+    } else {
+      setCopiedKey(null);
+      setCopiedValue(null);
+      setCopyErrorValue(value);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopyErrorValue(null);
+      }, 2800);
     }
   };
 
@@ -228,7 +247,7 @@ export function MuadilParcalarClient() {
     setQuery("");
     setActiveCat("all");
     setActiveFitment("all");
-    setActiveArizaSlug(null);
+    clearArizaFilter();
   };
 
   return (
@@ -248,7 +267,7 @@ export function MuadilParcalarClient() {
           </p>
           <button
             type="button"
-            onClick={() => setActiveArizaSlug(null)}
+            onClick={clearArizaFilter}
             className="inline-flex items-center gap-1 rounded-full border border-[#0091FF] bg-white px-3 py-1 text-xs font-bold text-[#0369A1] hover:bg-[#EFF8FF]"
           >
             Tüm {MUADIL_PARCALAR.length} Parçayı Göster
@@ -267,9 +286,9 @@ export function MuadilParcalarClient() {
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
-              if (activeArizaSlug) setActiveArizaSlug(null);
+              if (activeArizaSlug) clearArizaFilter();
             }}
-            placeholder='Parça, OEM kodu, muadil marka veya donör araç ara... (örn: "W 811/80", "E2200", "termostat", "GUMZ-9", "Sportage")'
+            placeholder='Parça, OEM kodu, muadil marka veya ortak araç ara... (örn: "W 811/80", "E2200", "termostat", "GUMZ-9", "Sportage")'
             className="h-12 rounded-full border-[#E8E8E8] bg-white pl-11 pr-10 text-sm text-[#090C1D] placeholder:text-[#838383] focus-visible:border-[#0091FF]"
             aria-label="Muadil parça veya kod ara"
           />
@@ -289,9 +308,10 @@ export function MuadilParcalarClient() {
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
+            aria-pressed={activeCat === "all" && !activeArizaSlug}
             onClick={() => {
               setActiveCat("all");
-              if (activeArizaSlug) setActiveArizaSlug(null);
+              if (activeArizaSlug) clearArizaFilter();
             }}
             className={cn(
               "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all active:scale-[0.98]",
@@ -310,9 +330,10 @@ export function MuadilParcalarClient() {
               <button
                 key={catKey}
                 type="button"
+                aria-pressed={isActive}
                 onClick={() => {
                   setActiveCat(catKey);
-                  if (activeArizaSlug) setActiveArizaSlug(null);
+                  if (activeArizaSlug) clearArizaFilter();
                 }}
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all active:scale-[0.98]",
@@ -344,9 +365,10 @@ export function MuadilParcalarClient() {
                 <button
                   key={fitKey}
                   type="button"
+                  aria-pressed={isActive}
                   onClick={() => {
                     setActiveFitment(fitKey);
-                    if (activeArizaSlug) setActiveArizaSlug(null);
+                    if (activeArizaSlug) clearArizaFilter();
                   }}
                   className={cn(
                     "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-all active:scale-[0.98]",
@@ -370,6 +392,10 @@ export function MuadilParcalarClient() {
               <span className="inline-flex items-center gap-1 rounded-full border border-[#A7F3D0] bg-[#ECFDF5] px-2.5 py-0.5 text-[#047857]">
                 <Check className="h-3 w-3 text-[#00C07A]" />
                 Kopyalandı: {copiedValue}
+              </span>
+            ) : copyErrorValue ? (
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#FDE68A] bg-[#FFFBEB] px-2.5 py-0.5 text-[#92400E]">
+                Kopyalanamadı — elle kopyala: {copyErrorValue}
               </span>
             ) : (
               <>
@@ -397,7 +423,7 @@ export function MuadilParcalarClient() {
               : "Seçtiğin kategori ve uyum filtresiyle eşleşen parça bulunamadı."}
           </p>
           <p className="mt-1 text-xs text-[#646464]">
-            Parça adını, marka kodunu (örn: &ldquo;PP 922&rdquo;, &ldquo;GUMZ-9&rdquo;, &ldquo;GWMZ-30A&rdquo;) veya donör aracı (&ldquo;Mazda E2200&rdquo;, &ldquo;Sportage&rdquo;) yazarak tekrar dene ya da filtreleri sıfırla.
+            Parça adını, marka kodunu (örn: &ldquo;PP 922&rdquo;, &ldquo;GUMZ-9&rdquo;, &ldquo;GWMZ-30A&rdquo;) veya ortak aracı (&ldquo;Mazda E2200&rdquo;, &ldquo;Sportage&rdquo;) yazarak tekrar dene ya da filtreleri sıfırla.
           </p>
           <button
             type="button"
@@ -421,7 +447,7 @@ export function MuadilParcalarClient() {
                     OEM &amp; Doğrulanmış Muadil Kodları
                   </th>
                   <th scope="col" className="w-[15%] px-3.5 py-3.5 xl:px-4">
-                    Ortak Araçlar (Donör)
+                    Ortak Araçlar
                   </th>
                   <th scope="col" className="w-[23%] px-4 py-3.5 xl:px-5">
                     Kontrol &amp; Yanlış Parça Uyarısı
@@ -745,7 +771,7 @@ export function MuadilParcalarClient() {
                   {/* Donors */}
                   <div className="rounded-2xl border border-[#E8E8E8] bg-[#F8F9FA] p-3">
                     <p className="font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-[#838383]">
-                      ORTAK ARAÇLAR (DONÖR)
+                      ORTAK ARAÇLAR
                     </p>
                     <p className="mt-1 text-xs leading-relaxed text-[#202020]">
                       {part.donors.join(" • ")}

@@ -129,7 +129,7 @@ export const DIY_LESSONS: DiyLesson[] = [
       {
         action: "Stepne indirme ve kriko basma noktasını dene:",
         detail:
-          "Arka alttaki stepne tutucu mekanizmasının (zincirli vinç veya sepet civatası) paslanıp kaynamadığını test et; krikoyu şase kirişine basmadan önce **teker takozu** koy.",
+          "Arka alttaki stepne tutucu mekanizmasının (zincirli vinç veya sepet cıvatası) paslanıp kaynamadığını test et; krikoyu şase kirişine basmadan önce **teker takozu** koy.",
       },
     ],
     mechanicVideoPrompt:
@@ -168,7 +168,7 @@ export const DIY_LESSONS: DiyLesson[] = [
       {
         action: "Üst el pompasıyla sistemin havasını al:",
         detail:
-          "Kütük üstündeki `10/12 mm` hava alma vidasını hafifçe gevşet, üstteki el pompasına **kabarcıksız temiz mazot** gelene kadar bas ve pompayı sertleşmiş halde tutarken vidayı sık.",
+          "Kütük üstündeki `10/12 mm` hava alma vidasını hafifçe gevşet, üstteki el pompasına **kabarcıksız temiz mazot** gelene kadar bas ve pompayı sertleşmiş hâlde tutarken vidayı sık.",
       },
       {
         action: "Çalışmazsa enjektör borusundan son havayı at:",
@@ -179,7 +179,7 @@ export const DIY_LESSONS: DiyLesson[] = [
     mechanicVideoPrompt:
       "Usta, filtreyi sökerken alttaki su sensörünün kablosunu nereden ayırıyoruz ve hava alma vidası hangisi? Bir de el pompası kaç basışta sertleşiyor, videoda göster.",
     safetyWarning:
-      "`MANN WK 828` (`3/4-16 UNF`) Besta'nın `M20 × 1.5` kütüğüne uymaz! Enjektör hattından hava alırken marşa 10 saniyeden uzun basma, etrafta alev/sigara olmasın.",
+      "`MANN WK 828` (`3/4-16 UNF`) Besta'nın `M20 × 1.5` kütüğüne uymaz! Enjektör hattından hava alırken marşa `10–12 saniyeden` uzun basma, aralarda `30 saniye` dinlendir; etrafta alev/sigara olmasın.",
     arizaSlug: "mars-basiyor-arac-calismiyor-mazot-hava",
   },
   {
@@ -213,7 +213,7 @@ export const DIY_LESSONS: DiyLesson[] = [
       {
         action: "12 mm derin lokmayla zorlamadan, ileri-geri oynatarak sök:",
         detail:
-          "Buji diplerini üfleyip pas sökücü sık, 10 dakika bekle. Sıkışıksa asla abanma — çeyrek tur aç, yarım çeyrek kapat yaparak dişleri kırmadan çıkar.",
+          "Buji diplerini üfleyip pas sökücü sık, 10 dakika bekle. Sıkışıksa asla abanma — çeyrek tur aç, hafifçe geri kapat yaparak dişleri kırmadan çıkar.",
       },
       {
         action: "Eski voltajı oku ve yeni bujiyi elle oturt:",
@@ -243,6 +243,7 @@ export const DIY_LESSONS: DiyLesson[] = [
       { label: "Alt", code: "İbraş 20803" },
       { label: "Alt", code: "Kautek KI-RH007" },
       { label: "Üst OEM", code: "0K710-15-186" },
+      { label: "Alt OEM", code: "0K743-15-185B" },
       { label: "Kapak 0.9 Bar", code: "Gates RC124" },
     ],
     steps: [
@@ -340,7 +341,7 @@ export const DIY_LESSONS: DiyLesson[] = [
       {
         action: "Dinamo gergi ve alt cıvatalarını gevşet:",
         detail:
-          "Ön koltuğu kaldır; dinamonun üst kızak cıvatasını (`12 mm`) ve alt pivot cıvatasını (`14 mm`) gevşetip dinamoyu motora doğru it (önünde direksiyon kayışı varsa önce onun gergisini gevşet).",
+          "Ön koltuğu kaldır; dinamonun üst kızak cıvatasını (`12 mm`) ve alt bağlantı cıvatasını (`14 mm`) gevşetip dinamoyu motora doğru it (önünde direksiyon kayışı varsa önce onun gergisini gevşet).",
       },
       {
         action: "Eski kayışı çıkar, kasnak kanallarını temizle:",
@@ -359,7 +360,7 @@ export const DIY_LESSONS: DiyLesson[] = [
       },
     ],
     mechanicVideoPrompt:
-      "Usta, benim araç tek kayış mı çift kayış mı ve üstündeki ölçüyü okuyalım; bir de levyeyi dinamoda nereye dayayıp 10–12 mm gerginliği nasıl anlıyorsun, videoya çekeyim.",
+      "Usta, benim araç tek kayış mı çift kayış mı, üstündeki ölçüyü beraber okuyalım; bir de levyeyi dinamoda nereye dayayıp 10–12 mm gerginliği nasıl anlıyorsun, videoya çekeyim.",
     safetyWarning:
       "Kayış koparsa fren vakumu hemen biter — pedala iki ayakla basıp derhal dur! Bazı 1994 serilerde `AVX13x1075` (`Gates 6473MC`) çıkabilir, araç üstünden teyit et.",
     arizaSlug: "aku-isigi-yandi-fren-sertlesti-vantilator-kayisi",
@@ -371,7 +372,7 @@ export const DIY_LESSONS: DiyLesson[] = [
     category: "aktarma-yuruyen",
     interval: "Pedal dipte kalınca veya körükten hidrolik terleyince",
     whyLearn:
-      "Alt merkez körüğü patlayınca araç vitese geçmez; 2 cıvata + 1 rekorluk bu işi bilirsen bagajdaki yedekle 30 dakikada yola dönersin.",
+      "Alt merkez keçesi patlayıp hidrolik kaçırınca araç vitese geçmez; 2 cıvata + 1 rekorluk bu işi bilirsen bagajdaki yedekle 30 dakikada yola dönersin.",
     difficulty: "orta",
     duration: "30–45 dk",
     tools: ["10 mm Rekor Anahtarı", "12 mm", "8/10 mm Yıldız", "50 cm Şeffaf Hortum + Pet Şişe"],
@@ -415,12 +416,12 @@ export const DIY_LESSONS: DiyLesson[] = [
     id: "saft-istavrozu",
     title: "Şaft Boşluk Kontrolü, Söküm & İstavroz (GUMZ-9) Mantığı",
     category: "aktarma-yuruyen",
-    interval: "Kalkışta 'tak' sesi / 60–80 km/s titreme başlayınca • Yılda 1 kontrol",
+    interval: 'Kalkışta "küt" sesi / 50–70 km/s titreme başlayınca • Yılda 1 kontrol',
     whyLearn:
       "İstavroz boşluğunu erken yakalarsan şaft kopmadan kurtarırsın; gerekirse şaftı kendin söküp en yakın tornacıda elindeki GMB GUMZ-9'u bastırırsın.",
     difficulty: "tezgah",
     duration: "45–60 dk (söküm) + pres",
-    tools: ["2 Ad. 14 mm Kombine", "Yağlı Kalem", "4 Ad. Teker Takozu", "Segman Pensesi (Tezgah)"],
+    tools: ["2 Ad. 14 mm Kombine", "Yağlı Kalem", "En Az 2 (Tercihen 4) Teker Takozu", "Segman Pensesi (Tezgah)"],
     partCodes: [
       { label: "GMB", code: "GMB GUMZ-9" },
       { label: "Blue Print", code: "Blue Print ADM53902" },
@@ -465,7 +466,7 @@ export const DIY_LESSONS: DiyLesson[] = [
       "Küçücük bir 12V valf yüzünden aracı çekiciye yükletmek yerine 15 dakikada test edip değiştirir ya da acil iptalle eve dönersin.",
     difficulty: "kolay",
     duration: "15–25 dk",
-    tools: ["24 mm İnce Açık Ağız", "8 mm", "12V Kontrol Kalemi", "1.5 m Kablo", "Balata Spreyi"],
+    tools: ["24 mm İnce Açık Ağız", "8 mm", "10 mm", "12V Kontrol Kalemi", "1.5 m Kablo", "Balata Spreyi"],
     partCodes: [
       { label: "Bosch", code: "Bosch 0 330 001 015" },
       { label: "Yeni Nesil", code: "Bosch F 002 D13 640" },
@@ -484,9 +485,9 @@ export const DIY_LESSONS: DiyLesson[] = [
           "Kontak tesisatında kopukluk varsa `1.5 m` kablo ile akü **(+)** ucundan müşür tepesine dokundur — 'tık' sesi gelip araç çalışırsa sorun müşürde değil tesisat/sigortadadır.",
       },
       {
-        action: "24 mm ince anahtarla temizleyip dikkatlice sök:",
+        action: "Akü (-) kutbunu ve üst M5 kablo somununu sök, 24 mm ile çıkar:",
         detail:
-          "Elektrik var ama 'tık' yoksa çevreyi balata spreyiyle temizle (pompaya toz kaçmasın!). `24 mm` ince açık ağızla müşürü yavaşça çıkar; **içindeki küçük yay ve kauçuk pistonu pompa içine düşürme**.",
+          "Elektrik var ama 'tık' yoksa önce `10 mm` ile akü **(-)** kutbunu ayır, çevreyi balata spreyiyle temizle (pompaya toz kaçmasın!) ve `8 mm` ile üstteki `M5` kablo somununu sök. Sonra `24 mm` ince açık ağızla müşürü yavaşça çıkar; **içindeki küçük yay ve kauçuk pistonu pompa içine düşürme**.",
       },
       {
         action: "Yeniyi tak (yedek yoksa yay+pistonu çıkarıp acil sür):",
@@ -510,7 +511,7 @@ export const DIY_LESSONS: DiyLesson[] = [
       "R2 dizel motorun uzun ömrünün %80'i zamanında temiz yağdır; her bakımda işçilik ödemeden ve yanlış filtre taktırmadan kendin yaparsın.",
     difficulty: "kolay",
     duration: "30–40 dk",
-    tools: ["Karter Tapa Anahtarı", "Filtre Kayışı", "8–10 L Leğen", "Huni", "Bez"],
+    tools: ["17 / 19 mm Karter Anahtarı", "Filtre Kayışı", "8–10 L Leğen", "Huni", "Bez"],
     partCodes: [
       { label: "Yağ (65 mm)", code: "MANN W 811/80" },
       { label: "Hava", code: "Blue Print ADM52227" },
@@ -560,24 +561,24 @@ export const DIY_LESSONS: DiyLesson[] = [
     partCodes: [
       { label: "Ek Boru", code: "16 mm Metal Ek Boru" },
       { label: "Silikon Bant", code: "Tesa 4600 Silikon Bant" },
-      { label: "Epoksi", code: "Sun-Fix 100g Epoksi" },
+      { label: "Epoksi", code: "Sun-Fix 100 g Epoksi" },
       { label: "Kelepçe", code: "Worldforce 40'lı Kelepçe" },
     ],
     steps: [
       {
-        action: "Motoru durdur, kaçağın arka kalorifer mi ön hat mı olduğuna bak:",
+        action: "Motoru durdur, en az 20 dakika soğut ve kaçak yerini tespit et:",
         detail:
-          "Buhar veya su akıntısı şase altından / arka koltuk hizasından geliyorsa suçlu arka kaloriferin `16 mm` gidiş-dönüş borularıdır.",
+          "Haşlanmamak için hortumlara dokunmadan önce en az **`20 dakika` soğumasını bekle**. Buhar veya su akıntısı şase altından / arka koltuk hizasından geliyorsa suçlu arka kaloriferin `16 mm` gidiş-dönüş borularıdır.",
       },
       {
         action: "Arka hattı 16 mm ek boruyla 'U' köprü yapıp iptal et:",
         detail:
-          "Koltuk altından arkaya giden iki `16 mm` kauçuk hortumu ayır, motor tarafından gelen iki ucu **`16 mm` metal ek boruyla** birbirine bağlayıp iki paslanmaz kelepçeyle sık (motor soğutması kesintisiz devam eder).",
+          "Hortumlar elle tutulacak sıcaklığa indikten sonra koltuk altından arkaya giden iki `16 mm` kauçuk hortumu ayır; motor tarafından gelen iki ucu **`16 mm` metal ek boruyla** birbirine bağlayıp iki paslanmaz kelepçeyle sık (motor soğutması kesintisiz devam eder).",
       },
       {
         action: "Hortum yarığına silikon bant, radyatör deliğine Sun-Fix uygula:",
         detail:
-          "Hortum yarığında yüzeyi kurutup kendinden yapışan silikon bandı `%200` gerdirerek yarım bindirmeli sar. Radyatör deliğinde su seviyesini deliğin altına indir, zımpara + balata spreyiyle kurutup yoğurduğun `Sun-Fix` epoksiyi bastır (20–30 dk donmasını bekle).",
+          "Hortum yarığında yüzeyi kurutup kendinden kaynayan silikon bandı **iki katına kadar gerdirerek** yarım bindirmeli sar. Radyatör deliğinde su seviyesini deliğin altına indir, zımpara + balata spreyiyle kurutup yoğurduğun `Sun-Fix` epoksiyi bastır (`15–20 dk` sertleşmesini bekle).",
       },
       {
         action: "Saf su tamamla ve kapağı 1. çentikte (basınçsız) kapat:",
@@ -588,7 +589,7 @@ export const DIY_LESSONS: DiyLesson[] = [
     mechanicVideoPrompt:
       "Usta, koltuk altından arka kalorifere ayrılan 16 mm gidiş-dönüş hortumları tam hangileri, parmağınla göster — yolda gerekirse saniyede bulayım.",
     safetyWarning:
-      "Toz veya sıvı radyatör tıkayıcıyı sisteme **asla dökme** (petekleri ve ince su kanallarını kalıcı olarak tıkar).",
+      "Haşlanmamak için hortumlara dokunmadan önce en az **`20 dakika` soğut**! Toz veya sıvı radyatör tıkayıcıyı sisteme **asla dökme** (petekleri ve ince su kanallarını kalıcı olarak tıkar).",
     arizaSlug: "su-hortumu-arka-kalorifer-patladi",
   },
   {
@@ -610,7 +611,7 @@ export const DIY_LESSONS: DiyLesson[] = [
     ],
     steps: [
       {
-        action: "El frenini çek, takoz koy ve şanzıman yanındaki 2 halata bak:",
+        action: "Motoru kapat, el frenini çek, takoz koy ve şanzıman yanındaki 2 halata bak:",
         detail:
           "Vites kolu ileri-geri veya sağa-sola boşta sallanıyorsa şanzıman üzerindeki iki halat başından (seçici / değiştirici) birinin plastik burcu dağılıp pimden çıkmıştır.",
       },
@@ -633,7 +634,7 @@ export const DIY_LESSONS: DiyLesson[] = [
     mechanicVideoPrompt:
       "Usta, şanzıman üstündeki iki vites halatının pimleri nereden ulaşılıyor (üstten mi alttan mı) ve hangisi ileri-geri hangisi sağa-sola, videoya çekeyim.",
     safetyWarning:
-      "1994 geçiş yılıdır — yeni halat alırken `0K710` (erken) ile `0K71E` (1995+) boyu ve mafsal ucu farklı olabilir; eski halatı ölçmeden sipariş verme!",
+      "Araç altına girmeden önce **motoru mutlaka kapat**, el frenini çek ve tekerlere takoz koy! 1994 geçiş yılıdır — yeni halat alırken `0K710` (erken) ile `0K71E` (1995+) boyu ve mafsal ucu farklı olabilir; eski halatı ölçmeden sipariş verme!",
     arizaSlug: "vites-kolu-bosta-sallaniyor-vites-gecmiyor",
   },
   {
@@ -664,9 +665,9 @@ export const DIY_LESSONS: DiyLesson[] = [
           "Gösterge ışıkları bile yanmıyorsa akü yakınındaki sigorta kutusunda `50A/60A` ana sigortanın eriyip erimediğini kontrol et ve yedekle değiştir.",
       },
       {
-        action: "Göstergeler parlak ama tek 'tık' varsa marş otomatiğine dokun:",
+        action: "El frenini çek, vitesi BOŞA al; tek 'tık' varsa marş otomatiğine dokun:",
         detail:
-          "Akü dolu ama alttan tek **'tık'** sesi geliyorsa marş motorunun üzerindeki küçük silindir otomatiğin **yalnızca çelik gövdesine** tahta çekiç sapıyla 2–3 kez hafifçe vurup tekrar marş dene — **canlı `B+` bakır kalın kablo ucuna metal alet değdirme**!",
+          "El frenini çek, vitesi **BOŞA** al. Akü dolu ama alttan tek **'tık'** sesi geliyorsa marş motorunun üzerindeki küçük silindir otomatiğin **yalnızca çelik gövdesine** tahta çekiç sapıyla 2–3 kez hafifçe vurup tekrar marş dene — **canlı `B+` bakır kalın kablo ucuna metal alet değdirme**!",
       },
       {
         action: "Takviye yaparken 600A+ bakır kablo ve doğru sırayı kullan:",
@@ -688,11 +689,11 @@ export const USTAYA_BIRAK_ITEMS: MechanicBoundaryItem[] = [
     title: "Triger Kayışı, Gergi & 22 Dişli Devirdaim",
     interval: "Her 60.000–90.000 km veya 4–5 yıl",
     reason:
-      "Mazda R2 supap vuran (interference) motordur; 1 diş sente kaçması veya kayış kopması motoru dağıtır. Doğru kodları (`CT532` 164 diş + `GT20120` + `GWMZ-30A`) sen al, montajı tecrübeli ustaya yaptır.",
+      "Mazda R2 triger kopunca supap eğen bir motordur; 1 diş sente kaçması veya kayış kopması motoru dağıtır. Doğru kodları (`CT532` 164 diş + `GT20120` + `GWMZ-30A`) sen al, montajı tecrübeli ustaya yaptır.",
   },
   {
     id: "soguk-supap-ayari",
-    title: "Soğuk Supap Ayarı (Sente / Sentil)",
+    title: "Soğuk Supap Ayarı (Sentil)",
     interval: "Her 20.000–40.000 km",
     reason:
       "Emme `0.25 mm` / Egzoz `0.35 mm` hassas soğuk sentil ayarı ister; sıkı kalan supap yanar, gevşek supap çekişi düşürür ve ses yapar.",
@@ -702,7 +703,7 @@ export const USTAYA_BIRAK_ITEMS: MechanicBoundaryItem[] = [
     title: "Mazot Pompası İçi & Enjektör Meme Ayarı",
     interval: "Siyah duman, çekiş düşüşü veya pompa gövde kaçağında",
     reason:
-      "Mekanik pompa içi, avans ayarı ve enjektör açma basıncı (`135 bar`) pompacı test tezgahı ister; dışarıdan sadece stop müşürü ve hava alma yapılır.",
+      "Mekanik pompa içi, avans ayarı ve enjektör açma basıncı (`135 Bar`) pompacı test tezgahı ister; dışarıdan sadece stop müşürü ve hava alma yapılır.",
   },
   {
     id: "fren-revizyonu",
@@ -712,3 +713,26 @@ export const USTAYA_BIRAK_ITEMS: MechanicBoundaryItem[] = [
       "Fren doğrudan can güvenliğidir; doğru `133 mm` Akebono ön balata (`ADM54267`) veya `260 mm` arka kampana pabucunu (`ADM54135`) alıp frenciye taktır.",
   },
 ];
+
+export const ARIZA_TO_DIY_LESSON_ID: Record<string, string> = {
+  "hararet-yukseldi-hava-alma": "radyator-hortumu",
+  "hararet-cok-hizli-yukseldi-termostat": "termostat",
+  "aku-isigi-yandi-fren-sertlesti-vantilator-kayisi": "v-kayisi",
+  "mars-basiyor-arac-calismiyor-mazot-hava": "mazot-filtresi",
+  "mars-basiyor-egzozda-duman-yok-stop-musuru": "stop-musuru",
+  "soguk-havada-zor-calisiyor-kizdirma-bujisi": "kizdirma-bujisi",
+  "mars-basmiyor-tik-sesi-elektrik-yok": "aku-sigorta-mars",
+  "debriyaj-pedali-dipte-kaldi-vitese-gecmiyor": "debriyaj-alt-merkezi",
+  "vites-kolu-bosta-sallaniyor-vites-gecmiyor": "vites-halati-kilidi",
+  "saft-vuruntusu-titreme-cekici-kurali": "saft-istavrozu",
+  "su-hortumu-arka-kalorifer-patladi": "arka-kalorifer-yama",
+  "on-radyator-delindi-acil-epoksi-yama": "arka-kalorifer-yama",
+};
+
+export function getDiyLessonByArizaSlug(slug: string): DiyLesson | undefined {
+  const mappedId = ARIZA_TO_DIY_LESSON_ID[slug];
+  if (mappedId) {
+    return DIY_LESSONS.find((l) => l.id === mappedId);
+  }
+  return DIY_LESSONS.find((l) => l.arizaSlug === slug);
+}
