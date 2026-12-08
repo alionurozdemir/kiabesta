@@ -8,6 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = LAST_MODIFIED;
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "weekly", priority: 1.0 },
+    { url: `${SITE_URL}/ariza-bul`, lastModified: now, changeFrequency: "monthly", priority: 0.95 },
+    { url: `${SITE_URL}/muadil-parcalar`, lastModified: now, changeFrequency: "monthly", priority: 0.95 },
     { url: `${SITE_URL}/bagaj-listesi`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/teknik-veriler`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/notlar`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },

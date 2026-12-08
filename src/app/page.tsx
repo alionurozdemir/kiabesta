@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Download, CheckCircle2 } from "lucide-react";
+import { DiagnosticWizard } from "@/components/diagnostic-wizard";
 import { SymptomFinder } from "@/components/symptom-finder";
 import {
   Accordion,
@@ -123,18 +124,42 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Interactive Symptom Index */}
+      {/* 2. Interactive 3-Question Diagnostic Wizard */}
+      <DiagnosticWizard mode="compact" />
+
+      {/* 3. Interactive Symptom Index */}
       <SymptomFinder />
 
-      {/* 3. Light Outlined Quick Reference Cards (Sayfa 14, 15, 16) */}
-      <section aria-label="Hızlı referans bölümleri" className="grid gap-4 md:grid-cols-3">
+      {/* 4. Light Outlined Quick Reference Cards */}
+      <section aria-label="Hızlı referans bölümleri" className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Link
-          href="/bagaj-listesi"
-          className="group flex flex-col justify-between rounded-[22px] border border-[#E8E8E8] bg-[#F8F9FA] p-5 transition-colors hover:border-[#00C07A] hover:bg-white"
+          href="/muadil-parcalar"
+          className="group flex flex-col justify-between rounded-[22px] border border-[#E8E8E8] bg-[#F8F9FA] p-4 transition-colors hover:border-[#D97706] hover:bg-white xl:p-5"
         >
           <div>
             <div className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#00C07A]" />
+              <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#D97706]" />
+              <h3 className="font-display text-lg font-extrabold tracking-[-0.02em] text-[#090C1D]">
+                Muadil Parça Tablosu
+              </h3>
+            </div>
+            <p className="mt-1.5 text-sm text-[#646464]">
+              22 parça için OEM, MANN/Filtron/GMB kodları, donör araçlar ve tuzak uyarıları.
+            </p>
+          </div>
+          <span className="mt-4 inline-flex w-fit items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-[#D97706] bg-white px-3 py-1 text-[11px] font-bold text-[#92400E] xl:px-4 xl:text-xs">
+            22 Parça • Tabloyu Aç
+            <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
+          </span>
+        </Link>
+
+        <Link
+          href="/bagaj-listesi"
+          className="group flex flex-col justify-between rounded-[22px] border border-[#E8E8E8] bg-[#F8F9FA] p-4 transition-colors hover:border-[#00C07A] hover:bg-white xl:p-5"
+        >
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#00C07A]" />
               <h3 className="font-display text-lg font-extrabold tracking-[-0.02em] text-[#090C1D]">
                 Bagaj Yedek Parçaları
               </h3>
@@ -143,19 +168,19 @@ export default function HomePage() {
               Trendyol, N11 ve sanayide birebir bulunan gerçek kodlu kontrol listesi.
             </p>
           </div>
-          <span className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full border-2 border-[#00C07A] bg-white px-4 py-1 text-xs font-bold text-[#047857]">
+          <span className="mt-4 inline-flex w-fit items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-[#00C07A] bg-white px-3 py-1 text-[11px] font-bold text-[#047857] xl:px-4 xl:text-xs">
             Sayfa 14 • Listeyi Aç
-            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+            <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
           </span>
         </Link>
 
         <Link
           href="/bagaj-listesi#takim-cantasi"
-          className="group flex flex-col justify-between rounded-[22px] border border-[#E8E8E8] bg-[#F8F9FA] p-5 transition-colors hover:border-[#0091FF] hover:bg-white"
+          className="group flex flex-col justify-between rounded-[22px] border border-[#E8E8E8] bg-[#F8F9FA] p-4 transition-colors hover:border-[#0091FF] hover:bg-white xl:p-5"
         >
           <div>
             <div className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#0091FF]" />
+              <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#0091FF]" />
               <h3 className="font-display text-lg font-extrabold tracking-[-0.02em] text-[#090C1D]">
                 Modüler Takım Çantası
               </h3>
@@ -164,19 +189,19 @@ export default function HomePage() {
               4 ayrı modül, dağınıklık yok — 1 saniyelik Mazda R2 metrik anahtar haritası.
             </p>
           </div>
-          <span className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full border-2 border-[#0091FF] bg-white px-4 py-1 text-xs font-bold text-[#0369A1]">
+          <span className="mt-4 inline-flex w-fit items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-[#0091FF] bg-white px-3 py-1 text-[11px] font-bold text-[#0369A1] xl:px-4 xl:text-xs">
             Sayfa 15 • Takımları Gör
-            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+            <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
           </span>
         </Link>
 
         <Link
           href="/teknik-veriler"
-          className="group flex flex-col justify-between rounded-[22px] border border-[#E8E8E8] bg-[#F8F9FA] p-5 transition-colors hover:border-[#6647F0] hover:bg-white"
+          className="group flex flex-col justify-between rounded-[22px] border border-[#E8E8E8] bg-[#F8F9FA] p-4 transition-colors hover:border-[#6647F0] hover:bg-white xl:p-5"
         >
           <div>
             <div className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#6647F0]" />
+              <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#6647F0]" />
               <h3 className="font-display text-lg font-extrabold tracking-[-0.02em] text-[#090C1D]">
                 Hızlı Teknik Kart
               </h3>
@@ -185,9 +210,9 @@ export default function HomePage() {
               Motor yağı, filtreler, kayış ölçüleri, lastik PSI ve ön düzen (rot) değerleri.
             </p>
           </div>
-          <span className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full border-2 border-[#6647F0] bg-white px-4 py-1 text-xs font-bold text-[#6647F0]">
+          <span className="mt-4 inline-flex w-fit items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-[#6647F0] bg-white px-3 py-1 text-[11px] font-bold text-[#6647F0] xl:px-4 xl:text-xs">
             Sayfa 16 • Teknik Veriler
-            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+            <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
           </span>
         </Link>
       </section>

@@ -54,6 +54,16 @@ export function SiteFooter() {
             </p>
             <ul className="space-y-2 text-sm font-medium text-[#646464]">
               <li>
+                <Link href="/ariza-bul" className="hover:text-[#090C1D]">
+                  3 Soruda Arıza Bul (Teşhis Akışı)
+                </Link>
+              </li>
+              <li>
+                <Link href="/muadil-parcalar" className="hover:text-[#090C1D]">
+                  Muadil Parça &amp; Donör Araç Tablosu
+                </Link>
+              </li>
+              <li>
                 <Link href="/bagaj-listesi" className="hover:text-[#090C1D]">
                   Bagaj Yedek Parça &amp; Takım Listesi
                 </Link>

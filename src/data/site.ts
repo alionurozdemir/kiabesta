@@ -9,7 +9,7 @@ export const VEHICLE_SPECS = [
   { label: "MOTOR", value: "Mazda R2 • 2.2 Dizel (2184 cc)" },
   { label: "ÇEKİŞ", value: "Arkadan İtişli (RWD)" },
   { label: "ELEKTRİK", value: "12V • 90–100 Ah Akü" },
-  { label: "KAPSAM", value: "12 Arıza + Parça & Teknik Kart" },
+  { label: "KAPSAM", value: "12 Arıza • 3 Soruda Teşhis • 22 Parça" },
 ] as const;
 
 export const HOMEPAGE_FAQS = [
@@ -23,7 +23,7 @@ export const HOMEPAGE_FAQS = [
   },
   {
     q: "Kia Besta 2.2 dizel doğru yağ filtresi ve termostat kodu nedir?",
-    a: "Resmi kataloglara göre ana yağ filtresi MANN W 920/41 (ikincil geniş flanşlı gövdede MANN W 1114/80; Türkiye muadili Filtron OP 617 / W 811/80) kullanılır; MANN W 814/80 iş makinesi filtresidir ve yanlıştır. Termostat ise mutlaka 88°C çift kapaklı (alt bypasslı) Tama WW54EM-88A (OEM 0K710-15-171) olmalıdır; tek kapaklı W54-82 takılmamalıdır.",
+    a: "Standart 65 mm contalı kütükte MANN W 811/80, Filtron OP 617 veya Mahle OC 205 (eski MANN W 920/41 üretimden kalktı), geniş 98 mm flanşlı / ikinci bypass kütükte ise MANN W 1114/80 veya Filtron OP 589 kullanılır. MANN W 814/80 (92 mm uzun), MANN W 920/45 (M22x1.5) ve Hyundai H100 / Pregio M26x1.5 filtreler R2 kütüğüne uymaz. Termostat mutlaka 88°C çift kapaklı (alt bypasslı) Tama WW54EM-88A (OEM 0K710-15-171) olmalıdır; tek kapaklı W54-82 veya 52 mm termostat takılmamalıdır.",
   },
   {
     q: "Kia Besta 2.2 dizel mazot bittiğinde veya hava yaptığında nasıl çalıştırılır?",

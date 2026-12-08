@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, AlertTriangle, Download } from "lucide-react";
+import { ArrowLeft, ArrowRight, AlertTriangle, Compass, Download, PackageCheck } from "lucide-react";
 import { ARIZALAR, CATEGORY_META, getArizaBySlug } from "@/data/arizalar";
+import { getCleanPartLabel, getMuadilParcalarByArizaSlug } from "@/data/muadil-parcalar";
 import { PDF_HREF, SITE_URL } from "@/data/site";
 import { RichText } from "@/components/rich-text";
 import { SchemaDiagram } from "@/components/schema-diagrams";
@@ -100,6 +101,7 @@ export default async function ArizaDetailPage({
   };
 
   const isDanger = ariza.warningLevel === "danger";
+  const relatedParts = getMuadilParcalarByArizaSlug(ariza.slug);
 
   return (
     <article className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6">
@@ -320,7 +322,8 @@ export default async function ArizaDetailPage({
           {ariza.steps.map((step, i) => (
             <li
               key={step.title}
-              className="flex items-start gap-4 rounded-[20px] border border-[#E8E8E8] bg-[#F8F9FA] p-4 sm:p-5"
+              id={`adim-${i + 1}`}
+              className="flex scroll-mt-24 items-start gap-4 rounded-[20px] border border-[#E8E8E8] bg-[#F8F9FA] p-4 sm:p-5"
             >
               <span
                 aria-hidden="true"
@@ -376,6 +379,51 @@ export default async function ArizaDetailPage({
             <RichText text={ariza.warningText} />
           </p>
         </div>
+      </section>
+
+      {/* Subtle Cross-Links to 3-Question Wizard & Equivalent Parts Table */}
+      <section
+        aria-label="Teşhis ve muadil parça bağlantıları"
+        className="grid gap-3 sm:grid-cols-2"
+      >
+        <Link
+          href="/ariza-bul"
+          className="group flex items-center justify-between gap-3 rounded-[18px] border border-[#E8E8E8] bg-[#F8F9FA] px-4 py-3.5 transition-colors hover:border-[#0091FF] hover:bg-white"
+        >
+          <div className="flex items-start gap-2.5">
+            <Compass className="mt-0.5 h-4 w-4 shrink-0 text-[#0091FF]" />
+            <div>
+              <p className="text-xs font-bold text-[#090C1D] group-hover:text-[#0369A1]">
+                Sorun farklı mı? 3 Soruda Arıza Bul
+              </p>
+              <p className="text-[11px] text-[#646464]">
+                Belirtileri 3 adımda eleyip doğru sayfayı teyit et.
+              </p>
+            </div>
+          </div>
+          <ArrowRight className="h-4 w-4 shrink-0 text-[#838383] transition-transform group-hover:translate-x-0.5 group-hover:text-[#0369A1]" />
+        </Link>
+
+        <Link
+          href={relatedParts.length > 0 ? `/muadil-parcalar?ariza=${ariza.slug}` : "/muadil-parcalar"}
+          className="group flex items-center justify-between gap-3 rounded-[18px] border border-[#E8E8E8] bg-[#F8F9FA] px-4 py-3.5 transition-colors hover:border-[#00C07A] hover:bg-white"
+        >
+          <div className="flex items-start gap-2.5">
+            <PackageCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#00C07A]" />
+            <div>
+              <p className="text-xs font-bold text-[#090C1D] group-hover:text-[#047857]">
+                Muadil Parça Tablosu
+                {relatedParts.length > 0 ? ` (${relatedParts.length} ilgili parça)` : ""}
+              </p>
+              <p className="text-[11px] text-[#646464]">
+                {relatedParts.length > 0
+                  ? relatedParts.map((p) => getCleanPartLabel(p)).join(" • ")
+                  : "1994 Kia Besta için OEM, muadil kodları ve yanlış parça uyarıları."}
+              </p>
+            </div>
+          </div>
+          <ArrowRight className="h-4 w-4 shrink-0 text-[#838383] transition-transform group-hover:translate-x-0.5 group-hover:text-[#047857]" />
+        </Link>
       </section>
 
       {/* Prev / Next Navigation + PDF CTA */}

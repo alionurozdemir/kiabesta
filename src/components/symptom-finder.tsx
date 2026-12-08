@@ -5,18 +5,7 @@ import Link from "next/link";
 import { Search, ArrowRight, X } from "lucide-react";
 import { ARIZALAR, CATEGORY_META, type CategoryKey } from "@/data/arizalar";
 import { Input } from "@/components/ui/input";
-import { cn } from "cn";
-
-function normalizeTR(input: string): string {
-  return input
-    .toLocaleLowerCase("tr-TR")
-    .replaceAll("ı", "i")
-    .replaceAll("ğ", "g")
-    .replaceAll("ü", "u")
-    .replaceAll("ş", "s")
-    .replaceAll("ö", "o")
-    .replaceAll("ç", "c");
-}
+import { cn, normalizeTR } from "@/lib/utils";
 
 const FILTER_OPTIONS: { key: "all" | CategoryKey; label: string; dot?: string }[] = [
   { key: "all", label: "Tümü (12)" },

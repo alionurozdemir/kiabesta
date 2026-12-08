@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight, PackageCheck } from "lucide-react";
 import { RichText } from "@/components/rich-text";
 import { TECH_SPEC_CARDS, type TechSpecCard } from "@/data/teknik-veriler";
 import { cn } from "cn";
@@ -9,7 +9,7 @@ import { cn } from "cn";
 export const metadata: Metadata = {
   title: "1994 Kia Besta 2.2 Dizel (Mazda R2) Teknik Veriler, Yağ, Kayış ve PSI",
   description:
-    "1994 Kia Besta 2.2 Dizel Mazda R2 motor yağı kapasitesi (15W-40), yağ filtresi (MANN W 920/41), mazot filtresi (Filtron PP 922), AVX13x1125 kayış, lastik basıncı ve ön düzen (rot) değerleri.",
+    "1994 Kia Besta 2.2 Dizel Mazda R2 motor yağı kapasitesi (15W-40), yağ filtresi (MANN W 811/80, Filtron OP 617, W 1114/80), mazot filtresi (Filtron PP 922), AVX13x1125 kayış, lastik basıncı ve ön düzen (rot) değerleri.",
   alternates: { canonical: "/teknik-veriler" },
 };
 
@@ -106,6 +106,27 @@ export default function TeknikVerilerPage() {
             </section>
           );
         })}
+      </div>
+
+      <div className="flex flex-col justify-between gap-3 rounded-[22px] border border-[#A7F3D0] bg-[#ECFDF5] p-5 sm:flex-row sm:items-center">
+        <div className="flex items-start gap-2.5">
+          <PackageCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#00C07A]" />
+          <div>
+            <p className="font-display text-base font-extrabold text-[#090C1D]">
+              Tüm 22 Kalem OEM, Muadil Kodlar ve Donör Araçlar
+            </p>
+            <p className="text-xs text-[#047857]">
+              Parçacıda tek tıkla kopyalamak ve yanlış parça tuzaklarını görmek için Muadil Parça Tablosunu aç.
+            </p>
+          </div>
+        </div>
+        <Link
+          href="/muadil-parcalar"
+          className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border-2 border-[#00C07A] bg-white px-4 py-1.5 text-xs font-bold text-[#047857] hover:bg-[#ECFDF5]"
+        >
+          Muadil Tablosunu Aç
+          <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
       </div>
     </div>
   );

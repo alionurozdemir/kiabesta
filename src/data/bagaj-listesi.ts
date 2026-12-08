@@ -28,7 +28,7 @@ export const SPARE_PART_GROUPS: ChecklistGroup[] = [
       { id: "sp-5", text: "**Mazot Filtresi:** `Filtron PP 922` / `Mann WK 920/3`" },
       { id: "sp-6", text: "**Mazot El Pompası:** `Valeo MFP101` / `0K70A-23-550A` + `1 m` `8 mm` hortum" },
       { id: "sp-7", text: "**12V Stop Müşürü:** `Bosch 0330001015`" },
-      { id: "sp-8", text: "**Kızdırma Bujisi:** `NGK Y-107R (1229)` `10.5V` (en az 2 ad.)" },
+      { id: "sp-8", text: "**Kızdırma Bujisi:** `11V` `NGK Y-701J` / `Bosch 0 250 202 089` veya erken seri `10.5V` `NGK Y-107R (1229)` (eski voltajı teyit et — !!`7V` alma!!)" },
       { id: "sp-9", text: "**Sigortalar:** `Mega Oto` 100'lü bıçak seti + `50A/60A` ana sigorta" },
     ],
   },
@@ -37,7 +37,7 @@ export const SPARE_PART_GROUPS: ChecklistGroup[] = [
     title: "YÜRÜYEN & AKTARMA YEDEKLERİ",
     theme: "blue",
     items: [
-      { id: "sp-10", text: "**Debriyaj Alt Merkezi:** `CSC-112` (`0S093-41-920`)" },
+      { id: "sp-10", text: "**Debriyaj Alt Merkezi:** `Blue Print ADM53611` / `TRW PJD138` / `TCIC CSC-112` (`0S093-41-920` — !!`CY-K01` uymaz!!)" },
       { id: "sp-11", text: "**Şaft İstavrozu:** `GMB GUMZ-9` (`26.5×50.4 mm`, 4 segmanlı)" },
       { id: "sp-12", text: "**Hidrolik Yağı:** `DOT 4` fren/debriyaj hidroliği (`500 ml`)" },
       { id: "sp-13", text: "**Takviye Motor Yağı:** `1 L` `15W-40` dizel motor yağı (`API CF-4/CI-4`)" },

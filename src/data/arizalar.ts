@@ -486,7 +486,7 @@ export const ARIZALAR: ArizaSpec[] = [
     },
     tools: ["12 mm Derin", "7 mm", "12V Kalem", "Kalın Kablo"],
     bagItems: [
-      "**Kızdırma Bujisi:** `NGK Y-107R (1229)` (`10.5V`, `M10×1.25`).",
+      "**Kızdırma Bujisi:** `11V` `NGK Y-701J` / `Bosch 0 250 202 089` veya erken seri `10.5V` `NGK Y-107R (1229)` (`M10×1.25` — !!`7V` alma!!).",
       "**Söküm:** Pas sökücü / balata spreyi (sıkışık buji için).",
       "**Acil Besleme:** `1.5 m` kalın kablo (en fazla 8–10 sn).",
     ],
@@ -633,7 +633,7 @@ export const ARIZALAR: ArizaSpec[] = [
     tools: ["8 mm", "10 mm Yıldız", "50 cm Hortum", "Pet Şişe"],
     bagItems: [
       "**Hidrolik Yağı:** `DOT 4` fren/debriyaj hidroliği (`500 ml`).",
-      "**Yedek Alt Merkez:** `CSC-112` / OEM `0S093-41-920`.",
+      "**Yedek Alt Merkez:** `Blue Print ADM53611` / `TRW PJD138` / `TCIC CSC-112` (OEM `0S093-41-920` — !!`CY-K01` uymaz!!).",
       "**Hava Alma Kiti:** `50 cm` şeffaf hortum + yarım litrelik boş pet şişe.",
     ],
     bagTip: "Hava alırken hidrolik kabı boşalmasın — sık sık ekle.",
@@ -703,7 +703,7 @@ export const ARIZALAR: ArizaSpec[] = [
     bagItems: [
       "**Sabitleme:** `4.8 mm+` kalın plastik cırt kelepçe + `1.5 mm` bağlama teli.",
       "**Güvenlik:** Teker takozu + şarjlı kafa lambası.",
-      "**Referans OEM:** Halatlar `0K71E-46-500E/600E`, `M10` rot `0K710-46-640/650`.",
+      "**Referans OEM:** Halatlar `0K710-46-500/600` (erken) veya `0K71E-46-500E/600E` (`1995+`, boy teyitli), `M10` rot `0K710-46-640/650`.",
     ],
     bagTip: "Çapraz kelepçe kilidi sanayiye kadar güvenle götürür.",
     photos: [
