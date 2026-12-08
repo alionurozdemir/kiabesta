@@ -93,7 +93,7 @@ export function SymptomFinder() {
       <div className="relative">
         <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#838383]" />
         <Input
-          type="search"
+          type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder='Belirti veya parça ara... (örn: "hararet", "marş basmıyor", "termostat", "debriyaj", "kayış")'
