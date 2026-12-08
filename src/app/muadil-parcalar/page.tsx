@@ -17,7 +17,7 @@ import { SITE_URL } from "@/data/site";
 export const metadata: Metadata = {
   title: "1994 Kia Besta 2.2 Dizel (Mazda R2) Muadil Parça Tablosu",
   description:
-    "1994 Kia Besta 2.2 Dizel (Mazda R2 / E2200) için katalog teyitli 22 kalem muadil parça tablosu: OEM, MANN, Filtron, GMB, NGK, Valeo, Brembo kodları, ortak donör araçlar ve yanlış parça uyarıları.",
+    `1994 Kia Besta 2.2 Dizel (Mazda R2 / E2200) için katalog teyitli ${MUADIL_PARCALAR.length} kalem muadil parça tablosu: OEM, MANN, Filtron, GMB, NGK, Valeo, Brembo kodları, ortak donör araçlar ve yanlış parça uyarıları.`,
   keywords: [
     "Kia Besta muadil parça",
     "1994 Kia Besta parça kodları",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "1994 Kia Besta 2.2 Dizel (Mazda R2) Muadil Parça Tablosu",
     description:
-      "22 kritik parça için doğrulanmış OEM & muadil kodları, donör araçlar ve sanayide sık yapılan yanlış parça uyarıları.",
+      `${MUADIL_PARCALAR.length} kritik parça için doğrulanmış OEM & muadil kodları, donör araçlar ve sanayide sık yapılan yanlış parça uyarıları.`,
     url: `${SITE_URL}/muadil-parcalar`,
     type: "website",
     locale: "tr_TR",

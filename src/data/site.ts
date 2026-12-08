@@ -1,3 +1,6 @@
+import { DIY_LESSONS } from "./kendin-yap";
+import { MUADIL_PARCALAR } from "./muadil-parcalar";
+
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://kiabesta.vercel.app";
 
@@ -9,7 +12,10 @@ export const VEHICLE_SPECS = [
   { label: "MOTOR", value: "Mazda R2 • 2.2 Dizel (2184 cc)" },
   { label: "ÇEKİŞ", value: "Arkadan İtişli (RWD)" },
   { label: "ELEKTRİK", value: "12V • 90–100 Ah Akü" },
-  { label: "KAPSAM", value: "12 Arıza • 3 Soruda Teşhis • 22 Parça" },
+  {
+    label: "KAPSAM",
+    value: `12 Arıza • ${MUADIL_PARCALAR.length} Parça • ${DIY_LESSONS.length} Kendin Yap`,
+  },
 ] as const;
 
 export const HOMEPAGE_FAQS = [

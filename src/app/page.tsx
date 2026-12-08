@@ -9,6 +9,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { DIY_LESSONS } from "@/data/kendin-yap";
+import { MUADIL_PARCALAR } from "@/data/muadil-parcalar";
 import { HOMEPAGE_FAQS, PDF_HREF, SITE_NAME, SITE_URL, VEHICLE_SPECS } from "@/data/site";
 
 export default function HomePage() {
@@ -144,11 +146,12 @@ export default function HomePage() {
               </h3>
             </div>
             <p className="mt-1.5 text-sm text-[#646464]">
-              22 parça için OEM, MANN/Filtron/GMB kodları, donör araçlar ve tuzak uyarıları.
+              {MUADIL_PARCALAR.length} parça için OEM, MANN/Filtron/GMB kodları, donör araçlar ve
+              tuzak uyarıları.
             </p>
           </div>
           <span className="mt-4 inline-flex w-fit items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-[#D97706] bg-white px-3 py-1 text-[11px] font-bold text-[#92400E] xl:px-4 xl:text-xs">
-            22 Parça • Tabloyu Aç
+            {MUADIL_PARCALAR.length} Parça • Tabloyu Aç
             <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
           </span>
         </Link>
@@ -161,36 +164,38 @@ export default function HomePage() {
             <div className="flex items-center gap-2">
               <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#00C07A]" />
               <h3 className="font-display text-lg font-extrabold tracking-[-0.02em] text-[#090C1D]">
-                Bagaj Yedek Parçaları
+                Bagajdaki 10 Kritik Parça
               </h3>
             </div>
             <p className="mt-1.5 text-sm text-[#646464]">
-              Trendyol, N11 ve sanayide birebir bulunan gerçek kodlu kontrol listesi.
+              Yolda bırakmayacak 10 parça, birebir kodlar, basılabilir poster ve 4 modüllü takım
+              listesi.
             </p>
           </div>
           <span className="mt-4 inline-flex w-fit items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-[#00C07A] bg-white px-3 py-1 text-[11px] font-bold text-[#047857] xl:px-4 xl:text-xs">
-            Sayfa 14 • Listeyi Aç
+            10 Parça • Bagaj Listesi
             <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
           </span>
         </Link>
 
         <Link
-          href="/bagaj-listesi#takim-cantasi"
+          href="/kendin-yap"
           className="group flex flex-col justify-between rounded-[22px] border border-[#E8E8E8] bg-[#F8F9FA] p-4 transition-colors hover:border-[#0091FF] hover:bg-white xl:p-5"
         >
           <div>
             <div className="flex items-center gap-2">
               <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#0091FF]" />
               <h3 className="font-display text-lg font-extrabold tracking-[-0.02em] text-[#090C1D]">
-                Modüler Takım Çantası
+                Kendin Yap / Ustadan Öğren
               </h3>
             </div>
             <p className="mt-1.5 text-sm text-[#646464]">
-              4 ayrı modül, dağınıklık yok — 1 saniyelik Mazda R2 metrik anahtar haritası.
+              {DIY_LESSONS.length} temel tamiri bir kere öğren; ustaya videoya çektireceğin eğitim
+              listesi ve km aralıkları.
             </p>
           </div>
           <span className="mt-4 inline-flex w-fit items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-[#0091FF] bg-white px-3 py-1 text-[11px] font-bold text-[#0369A1] xl:px-4 xl:text-xs">
-            Sayfa 15 • Takımları Gör
+            {DIY_LESSONS.length} Beceri • Öğrenmeye Başla
             <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
           </span>
         </Link>

@@ -260,7 +260,7 @@ export const ARIZALAR: ArizaSpec[] = [
       belirti:
         "Göstergede **akü ışığı yandı**, hararet yükseliyor ve **fren pedalı taş gibi sertleşti**.",
       sebep:
-        "Bu araçta fren havasını (vakumu) dinamo üretir; **kayış kopunca akü, su ve fren durur**.",
+        "Bu araçta fren havasını (vakumu) dinamo üretir; **kayış kopunca akü, vantilatör (fan) ve fren durur**.",
       hizliTest:
         "Ön koltuk altından kasnaklara bak: kayış kopmuş, yerinden atmış veya aşırı gevşektir.",
     },
@@ -520,13 +520,13 @@ export const ARIZALAR: ArizaSpec[] = [
       },
       {
         title: "Yanık bujiyi 12 mm derin lokmayla kırmadan değiştir",
-        body: "Sıkışıksa pas sökücü sıkıp geri-ileri oynatarak sök. Yeni `NGK Y-107R` bujiyi elle oturtup tatlı sık (`17 Nm`).",
+        body: "Sıkışıksa pas sökücü sıkıp geri-ileri oynatarak sök. Yeni `11V` (`NGK Y-701J` / `Bosch 0 250 202 089`) veya erken seri `10.5V` (`NGK Y-107R`) bujiyi elle oturtup tatlı sık (`15–20 Nm`).",
       },
     ],
     warningLevel: "danger",
-    warningTitle: "KRİTİK UYARI — 10.5V BUJİYİ ERİTME & KIRMA",
+    warningTitle: "KRİTİK UYARI — VOLTAJ TUZAĞI (7V ALMA) & KIRMA RİSKİ",
     warningText:
-      "`NGK Y-107R` bujiler **10.5 Volt** hızlı ısıtmalıdır; aküden **10 saniyeden uzun** direkt elektrik verirsen uçları şişip yanar ve silindir kapağından çıkmaz.",
+      "Sökülen bujinin voltajını (`11V` `NGK Y-701J` veya erken seri `10.5V` `NGK Y-107R`) mutlaka teyit et — !!7V buji asla takma!! (ucu şişip kapakta erir). Aküden **10 saniyeden uzun** direkt elektrik de verme.",
   },
   {
     slug: "mars-basmiyor-tik-sesi-elektrik-yok",

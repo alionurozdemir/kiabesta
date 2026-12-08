@@ -121,7 +121,7 @@ export const FITMENT_META: Record<
 
 /**
  * 1994 Kia Besta 2.2 Dizel (Mazda R2 2184 cc SOHC 8V RWD)
- * Canlı katalog ve teknik ölçü teyitli 22 kalemlik muadil parça tablosu.
+ * Canlı katalog ve teknik ölçü teyitli muadil parça tablosu.
  */
 export const MUADIL_PARCALAR: MuadilParca[] = [
   {
@@ -327,6 +327,37 @@ export const MUADIL_PARCALAR: MuadilParca[] = [
     trapWarning:
       "**`1.1 Bar`** kapak sisteme %22 fazla basınç bindirir; 30 yıllık kalorifer peteğini, radyatör kazanını veya hortumları patlatır!",
     relatedArizaSlug: "hararet-yukseldi-hava-alma",
+  },
+  {
+    id: "radyator-hortumlari",
+    name: "Radyatör Hortumları — Üst & Alt Ana Su Hortumu",
+    shortSpec: "Üst & Alt • Radyatör ağızları 35 mm • Alt 32 mm kademeli",
+    category: "sogutma",
+    fitment: "teyitli",
+    oemCodes: [
+      { maker: "Kia", code: "0K710-15-186", note: "üst hortum" },
+      { maker: "Kia", code: "0K743-15-186", note: "üst hortum" },
+      { maker: "Mazda", code: "RF01-15-186B", note: "üst hortum" },
+      { maker: "Kia", code: "0K743-15-185B", note: "alt hortum" },
+      { maker: "Kia", code: "0K710-15-185", note: "alt hortum" },
+      { maker: "Mazda", code: "R201-15-185B", note: "alt hortum" },
+    ],
+    equivalents: [
+      { brand: "İbraş", code: "20805", note: "üst hortum" },
+      { brand: "İbraş", code: "20803", note: "alt hortum" },
+      { brand: "Kautek", code: "KI-RH007", note: "alt hortum" },
+    ],
+    donors: [
+      "Kia Besta 2.2D (92–95 • R2 motor)",
+      "Mazda E2200 (R2 — dirsek açısı numuneyle teyit)",
+    ],
+    specs:
+      "Radyatör ağızları **`35 mm`** • Alt hortum **`32 mm`** kademeli • Şase altı metal boru bağlantılı • Paslanmaz kelepçe (`32–50 mm`) ile sıkılır",
+    checkNote:
+      "Kıvrım açısı model yılına ve radyatör yönüne göre değişebilir — eski hortumu numune götürüp dirsek açısını ve şase no (VIN) uyumunu tezgahta teyit ederek al.",
+    trapWarning:
+      "**`0K71E-15-186`**, **`0K71F-15-186`** ve **`0K71F-15-185`** kodları **2.7 Hi-Besta** içindir — 2.2 Mazda R2 motoruna dirsek ve çap olarak **uymaz**!",
+    relatedArizaSlug: "su-hortumu-arka-kalorifer-patladi",
   },
   {
     id: "devirdaim-su-pompasi",

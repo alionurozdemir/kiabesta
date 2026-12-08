@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ARIZALAR } from "@/data/arizalar";
+import { DIY_LESSONS } from "@/data/kendin-yap";
 import { PDF_HREF } from "@/data/site";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t border-[#E8E8E8] bg-[#F8F9FA]">
+    <footer className="mt-16 border-t border-[#E8E8E8] bg-[#F8F9FA] print:hidden">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-4 space-y-3">
@@ -65,7 +66,12 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link href="/bagaj-listesi" className="hover:text-[#090C1D]">
-                  Bagaj Yedek Parça &amp; Takım Listesi
+                  Bagaj 10 Kritik Parça &amp; Takım Listesi
+                </Link>
+              </li>
+              <li>
+                <Link href="/kendin-yap" className="hover:text-[#090C1D]">
+                  Kendin Yap / Ustadan Öğren ({DIY_LESSONS.length} Beceri)
                 </Link>
               </li>
               <li>

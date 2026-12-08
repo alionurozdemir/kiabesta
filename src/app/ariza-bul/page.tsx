@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Compass, PackageCheck, Wrench } from "lucide-react";
 import { DiagnosticWizard } from "@/components/diagnostic-wizard";
+import { MUADIL_PARCALAR } from "@/data/muadil-parcalar";
 import { SITE_URL } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -125,7 +126,7 @@ export default function ArizaBulPage() {
             </p>
           </div>
           <span className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full border border-[#D4D4D4] bg-white px-3.5 py-1 text-xs font-bold text-[#090C1D] group-hover:border-[#00C07A] group-hover:text-[#047857]">
-            22 Parça Tablosunu Aç
+            {MUADIL_PARCALAR.length} Parça Tablosunu Aç
             <ArrowRight className="h-3.5 w-3.5" />
           </span>
         </Link>

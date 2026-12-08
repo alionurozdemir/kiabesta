@@ -55,6 +55,10 @@ export const metadata: Metadata = {
     "Kia Besta fren balatası",
     "Kia Besta lastik basıncı",
     "Kia Besta teknik veriler",
+    "Kia Besta kendin yap",
+    "Kia Besta bagaj yedek parça",
+    "Kia Besta radyatör hortumu",
+    "Kia Besta bakım rehberi",
   ],
   authors: [{ name: "Ali Onur Özdemir" }],
   alternates: {

@@ -1,4 +1,5 @@
 import type { CategoryKey } from "./arizalar";
+import type { FitmentStatus } from "./muadil-parcalar";
 
 export interface ChecklistGroup {
   id: string;
@@ -7,6 +8,244 @@ export interface ChecklistGroup {
   spot?: string;
   items: { id: string; text: string }[];
 }
+
+export interface CriticalSpareCode {
+  label: string;
+  code: string;
+}
+
+export interface CriticalSpareCard {
+  number: number;
+  id: string;
+  title: string;
+  subtitle: string;
+  image: string;
+  fitmentStatus: FitmentStatus;
+  linkedIds: string[];
+  copyCodes: CriticalSpareCode[];
+  mechanicNote: string;
+  trapWarning: string;
+  arizaSlug: string;
+  diyLessonId: string;
+}
+
+export const TEN_CRITICAL_SPARES: CriticalSpareCard[] = [
+  {
+    number: 1,
+    id: "v-kayisi-takimi",
+    title: "V-Kayışı Takımı",
+    subtitle: "Şarj, Vantilatör & Fren Vakumu",
+    image: "/images/s04_vbelt_autodoc.png",
+    fitmentStatus: "teyitli",
+    linkedIds: ["sp-3"],
+    copyCodes: [
+      { label: "13×1125", code: "Gates 6475MC" },
+      { label: "13×1125", code: "Dayco 13A1125C" },
+      { label: "OEM", code: "0K016-18-381" },
+      { label: "Direksiyon (13×875)", code: "Gates 6465MC" },
+    ],
+    mechanicNote:
+      "Besta 2.2 R2, fren vakumu dinamoda; kayışım hazır (AVX13x1125) — 10–12 mm esnemeyle tak, arkadaki yağ hortumuna da bak.",
+    trapWarning:
+      "Bazı 1994 serilerde AVX13x1075 (Gates 6473MC) veya çift kanallı kasnak (2 adet eş kayış) çıkar — araç üstünden kontrol et.",
+    arizaSlug: "aku-isigi-yandi-fren-sertlesti-vantilator-kayisi",
+    diyLessonId: "v-kayisi",
+  },
+  {
+    number: 2,
+    id: "radyator-hortumlari",
+    title: "Radyatör Hortumları",
+    subtitle: "Üst & Alt Ana Su Hortumu (~32–35 mm)",
+    image: "/images/bagaj_radiator_hoses.jpg",
+    fitmentStatus: "teyitli",
+    linkedIds: ["sp-19"],
+    copyCodes: [
+      { label: "Üst", code: "İbraş 20805" },
+      { label: "Alt", code: "İbraş 20803" },
+      { label: "Alt", code: "Kautek KI-RH007" },
+      { label: "Üst OEM", code: "0K710-15-186" },
+      { label: "Alt OEM", code: "0K743-15-185B" },
+    ],
+    mechanicNote:
+      "Üst ve alt hortum bagajda hazır; kelepçeleri yenile, soğukken burnu yokuşta bırakıp radyatör havasını alalım.",
+    trapWarning:
+      "0K71E-15-186 / 0K71F-15-185 2.7 Hi-Besta içindir, alma! Radyatör ağızları 35 mm, alt hortum 32 mm kademelidir — numune dirsek açısı + şase no teyidiyle al.",
+    arizaSlug: "su-hortumu-arka-kalorifer-patladi",
+    diyLessonId: "radyator-hortumu",
+  },
+  {
+    number: 3,
+    id: "termostat-contasi",
+    title: "Termostat & Contası",
+    subtitle: "88°C Çift Kapaklı (Alt Bypasslı)",
+    image: "/images/s03_thermostat_bypass.png",
+    fitmentStatus: "birebir",
+    linkedIds: ["sp-2"],
+    copyCodes: [
+      { label: "Tama", code: "Tama WW54EM-88A" },
+      { label: "Vernet", code: "Vernet TH5980.88J" },
+      { label: "Gates", code: "Gates TH30788G1" },
+      { label: "OEM", code: "0K710-15-171" },
+    ],
+    mechanicNote:
+      "Mazda R2 88°C çift kapaklı termostatım ve contam hazır; pirinç hava pimi yukarı bakacak şekilde takalım.",
+    trapWarning:
+      "Tek kapaklı 76–82°C (Tama W54-82), 52 mm takma ve asla söküp boş bırakma!",
+    arizaSlug: "hararet-cok-hizli-yukseldi-termostat",
+    diyLessonId: "termostat",
+  },
+  {
+    number: 4,
+    id: "radyator-kapagi",
+    title: "Radyatör Kapağı",
+    subtitle: "Sadece 0.9 Bar (Küçük Boğaz Ø 45 mm)",
+    image: "/images/s02_cap_09bar.png",
+    fitmentStatus: "birebir",
+    linkedIds: ["sp-1"],
+    copyCodes: [
+      { label: "Gates", code: "Gates RC124" },
+      { label: "Blue Print", code: "Blue Print ADC49902" },
+      { label: "Vernet", code: "Vernet RC0050" },
+      { label: "OEM", code: "0K202-15-205A" },
+    ],
+    mechanicNote:
+      "Küçük Japon boğaz 0.9 Bar kapak elimde var; motor soğuyunca bunu takalım, sisteme 1.1 Bar kapak takma.",
+    trapWarning:
+      "1.1 Bar kapak 30 yıllık kalorifer peteğini, radyatörü ve hortumları patlatır!",
+    arizaSlug: "hararet-yukseldi-hava-alma",
+    diyLessonId: "radyator-hortumu",
+  },
+  {
+    number: 5,
+    id: "mazot-filtresi",
+    title: "Mazot Filtresi",
+    subtitle: "Vidalı Tip (M20 × 1.5)",
+    image: "/images/s05_filter_pp922.png",
+    fitmentStatus: "teyitli",
+    linkedIds: ["sp-5"],
+    copyCodes: [
+      { label: "Filtron", code: "Filtron PP 922" },
+      { label: "MANN", code: "MANN WK 920/3" },
+      { label: "Mahle", code: "Mahle KC 59" },
+      { label: "Bosch", code: "Bosch 1 457 434 452" },
+      { label: "İnce Tip", code: "MANN WK 815 x" },
+    ],
+    mechanicNote:
+      "M20×1.5 mazot filtrem hazır; takmadan içini temiz mazotla doldurup üstteki el pompasıyla havasını alalım.",
+    trapWarning:
+      "MANN WK 828 (3/4-16 UNF) uymaz! Gövde çapını (93 mm vs 76 mm) eskiyle kıyasla.",
+    arizaSlug: "mars-basiyor-arac-calismiyor-mazot-hava",
+    diyLessonId: "mazot-filtresi",
+  },
+  {
+    number: 6,
+    id: "stop-musuru",
+    title: "Stop Müşürü",
+    subtitle: "12V Yakıt Kesici (M24 × 1.0 • 24 mm)",
+    image: "/images/s06_stop_solenoid_hd.png",
+    fitmentStatus: "teyitli",
+    linkedIds: ["sp-7"],
+    copyCodes: [
+      { label: "Bosch", code: "Bosch 0 330 001 015" },
+      { label: "Yeni Nesil", code: "Bosch F 002 D13 640" },
+      { label: "Delphi", code: "Delphi 7240-112" },
+      { label: "Zexel OEM", code: "146650-0720" },
+    ],
+    mechanicNote:
+      "12V mekanik pompa stop müşürü bagajda var; 24 mm ince anahtarla sökerken iç yay ve pistonu pompa içine düşürmeyelim.",
+    trapWarning:
+      "24V kamyon müşürü ve immobilizerli siyah kutulu müşür uymaz.",
+    arizaSlug: "mars-basiyor-egzozda-duman-yok-stop-musuru",
+    diyLessonId: "stop-musuru",
+  },
+  {
+    number: 7,
+    id: "saft-istavrozu",
+    title: "Şaft İstavrozu",
+    subtitle: "1–2 Adet (26.5 × 50.4 mm • 4 İç Segman)",
+    image: "/images/s11_ujoint_gumz9.png",
+    fitmentStatus: "birebir",
+    linkedIds: ["sp-11"],
+    copyCodes: [
+      { label: "GMB", code: "GMB GUMZ-9" },
+      { label: "Blue Print", code: "Blue Print ADM53902" },
+      { label: "SKF", code: "SKF UJ386" },
+      { label: "OEM", code: "0N010-25-060A" },
+    ],
+    mechanicNote:
+      "26.5 mm iç segmanlı GMB GUMZ-9 istavrozum hazır; şaftı sökmeden önce balans işareti koyup preste değişelim.",
+    trapWarning:
+      "GUMZ-12 (24.06 mm) ve 25 × 63.8 mm uymaz! 2 parçalı şaftta toplam 3 mafsal bulunur.",
+    arizaSlug: "saft-vuruntusu-titreme-cekici-kurali",
+    diyLessonId: "saft-istavrozu",
+  },
+  {
+    number: 8,
+    id: "debriyaj-alt-merkezi",
+    title: "Debriyaj Alt Merkezi",
+    subtitle: "Hidrolik Döküm (19.05 mm • M10×1.0 Rekor)",
+    image: "/images/s09_clutch_slave_csc112.png",
+    fitmentStatus: "birebir",
+    linkedIds: ["sp-10"],
+    copyCodes: [
+      { label: "Blue Print", code: "Blue Print ADM53611" },
+      { label: "TRW", code: "TRW PJD138" },
+      { label: "Japanparts", code: "Japanparts CY-391" },
+      { label: "TCIC", code: "TCIC CSC-112" },
+      { label: "OEM", code: "0S093-41-920" },
+    ],
+    mechanicNote:
+      "19.05 mm döküm alt merkez ve DOT 4 bagajda var; M10×1.0 konik rekoru sıyırmadan söküp hava memesi üstte takalım.",
+    trapWarning:
+      "Japanparts CY-K01 (Carnival) ve Avrupa QH CSC112 uymaz!",
+    arizaSlug: "debriyaj-pedali-dipte-kaldi-vitese-gecmiyor",
+    diyLessonId: "debriyaj-alt-merkezi",
+  },
+  {
+    number: 9,
+    id: "kizdirma-bujileri",
+    title: "Kızdırma Bujileri",
+    subtitle: "En Az 2 Adet (11V / Erken 10.5V • M10×1.25)",
+    image: "/images/s07_glowplug_photo.png",
+    fitmentStatus: "teyitli",
+    linkedIds: ["sp-8"],
+    copyCodes: [
+      { label: "11V", code: "NGK Y-701J" },
+      { label: "11V", code: "Bosch 0 250 202 089" },
+      { label: "11V", code: "BERU GN 005" },
+      { label: "10.5V Erken", code: "NGK Y-107R" },
+      { label: "OEM", code: "0K710-18-140" },
+    ],
+    mechanicNote:
+      "12 mm derin lokmayla zorlamadan söküp eski voltajı (11V / 10.5V) kontrol edelim, yedek bujilerim hazır.",
+    trapWarning:
+      "7V buji asla alma (ucu şişip kapakta erir)! Eski bujinin voltajını mutlaka teyit et.",
+    arizaSlug: "soguk-havada-zor-calisiyor-kizdirma-bujisi",
+    diyLessonId: "kizdirma-bujisi",
+  },
+  {
+    number: 10,
+    id: "acil-tamir-sivi-seti",
+    title: "Acil Tamir & Sıvı Seti",
+    subtitle: "Kelepçe, Epoksi, Silikon Bant, 16 mm Ek & 5L Saf Su + 1.5L Antifriz",
+    image: "/images/bagaj_emergency_kit.jpg",
+    fitmentStatus: "birebir",
+    linkedIds: ["sp-4", "sp-14", "sp-15", "sp-16", "sp-17", "sp-18"],
+    copyCodes: [
+      { label: "Epoksi", code: "Sun-Fix 100g Epoksi" },
+      { label: "Bant", code: "Tesa 4600 Silikon Bant" },
+      { label: "Kalorifer", code: "16 mm Metal Ek Boru" },
+      { label: "Kelepçe", code: "Worldforce 40'lı Kelepçe" },
+      { label: "Sıvı", code: "5L Saf Su + 1.5L Antifriz" },
+    ],
+    mechanicNote:
+      "16 mm ek boru, paslanmaz kelepçe, epoksi macun ve saf suyum bagajda hazır — geçici yama veya kalorifer iptali hemen yapılır.",
+    trapWarning:
+      "Toz/sıvı radyatör tıkayıcı asla dökme (kalorifer ve radyatör peteklerini tıkar).",
+    arizaSlug: "on-radyator-delindi-acil-epoksi-yama",
+    diyLessonId: "arka-kalorifer-yama",
+  },
+];
 
 export const SPARE_PART_GROUPS: ChecklistGroup[] = [
   {
@@ -17,6 +256,7 @@ export const SPARE_PART_GROUPS: ChecklistGroup[] = [
       { id: "sp-1", text: "**Radyatör Kapağı (0.9 Bar):** `Gates RC124` / Mobis (`1.1 bar` alma)" },
       { id: "sp-2", text: "**Çift Kapaklı Termostat (88°C):** `Tama WW54EM-88A` (`0K710-15-171`) + conta" },
       { id: "sp-3", text: "**Vantilatör (Şarj) Kayışı:** `AVX13x1125` (`Gates 6475MC` / `Dayco` / `Bando 13x1125` — çiftse 2 ad.)" },
+      { id: "sp-19", text: "**Radyatör Hortumları (Üst & Alt):** Üst `İbraş 20805` (`0K710-15-186`) + Alt `İbraş 20803` / `Kautek KI-RH007` (`0K743-15-185B` — !!`0K71E/F` 2.7 içindir, alma!!)" },
       { id: "sp-4", text: "**Soğutma Sıvısı:** `5 L` saf su + `1.5 L` konsantre antifriz" },
     ],
   },
@@ -107,15 +347,6 @@ export const TOOL_MODULE_GROUPS: ChecklistGroup[] = [
     ],
   },
 ];
-
-export const PART_VERIFY_THUMBS = [
-  { src: "/images/s02_cap_09bar.png", label: "0.9 Bar Kapak" },
-  { src: "/images/s03_thermostat_bypass.png", label: "WW54EM-88A" },
-  { src: "/images/s04_vbelt_autodoc.png", label: "AVX13x1125" },
-  { src: "/images/s05_filter_pp922.png", label: "Filtron PP 922" },
-  { src: "/images/s06_stop_solenoid_hd.png", label: "Stop Müşürü" },
-  { src: "/images/s12_clamps_kit.png", label: "40'lı Kelepçe" },
-] as const;
 
 export const WRENCH_MAP = [
   { size: "7 mm", use: "Buji Barası (M4)" },

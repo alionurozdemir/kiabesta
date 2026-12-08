@@ -7,6 +7,7 @@ import {
   Compass,
   Download,
   Gauge,
+  GraduationCap,
   Menu,
   NotebookPen,
   PackageCheck,
@@ -22,6 +23,7 @@ const NAV_ITEMS = [
   { href: "/ariza-bul", label: "3 Soruda Bul", icon: Compass },
   { href: "/muadil-parcalar", label: "Muadil Parça", icon: PackageCheck },
   { href: "/bagaj-listesi", label: "Bagaj", icon: ClipboardCheck },
+  { href: "/kendin-yap", label: "Kendin Yap", icon: GraduationCap },
   { href: "/teknik-veriler", label: "Teknik", icon: Gauge },
   { href: "/notlar", label: "Notlar", icon: NotebookPen },
 ];
@@ -31,7 +33,7 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E8E8E8] bg-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#E8E8E8] bg-white/95 backdrop-blur-md print:hidden">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6">
         <Link href="/" className="group flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5">
           <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-[#2A2A2A] bg-white font-display text-xs font-extrabold tracking-tight text-[#090C1D] transition-colors group-hover:border-[#6647F0] group-hover:text-[#6647F0]">
@@ -59,13 +61,13 @@ export function SiteHeader() {
                 key={href}
                 href={href}
                 className={cn(
-                  "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-semibold transition-colors xl:px-3 xl:text-[13px]",
+                  "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-1.5 text-xs font-semibold transition-colors xl:px-2.5 xl:text-xs",
                   active
                     ? "border border-[#BAE6FD] bg-[#EFF8FF] text-[#0369A1]"
                     : "border border-transparent text-[#646464] hover:bg-[#F8F9FA] hover:text-[#090C1D]"
                 )}
               >
-                <Icon className="h-3.5 w-3.5 shrink-0" />
+                <Icon className="hidden h-3.5 w-3.5 shrink-0 xl:inline-block" />
                 {label}
               </Link>
             );
@@ -76,11 +78,11 @@ export function SiteHeader() {
           <a
             href={PDF_HREF}
             download
-            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-[#2A2A2A] bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#090C1D] transition-all hover:border-[#6647F0] hover:text-[#6647F0] active:scale-[0.98] sm:px-3 sm:text-xs xl:px-3.5 xl:text-sm"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-[#2A2A2A] bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#090C1D] transition-all hover:border-[#6647F0] hover:text-[#6647F0] active:scale-[0.98] sm:px-3 sm:text-xs"
           >
             <Download className="h-3.5 w-3.5 shrink-0" />
             <span>
-              A5 PDF<span className="hidden sm:inline"> İndir</span>
+              A5 PDF<span className="hidden sm:inline lg:hidden xl:inline"> İndir</span>
             </span>
           </a>
 
@@ -103,7 +105,7 @@ export function SiteHeader() {
           aria-label="Mobil menü"
         >
           <div className="grid grid-cols-2 gap-2">
-            {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+            {NAV_ITEMS.map(({ href, label, icon: Icon }, idx) => {
               const active =
                 href === "/"
                   ? pathname === "/" || pathname.startsWith("/ariza/")
@@ -115,6 +117,7 @@ export function SiteHeader() {
                   onClick={() => setOpen(false)}
                   className={cn(
                     "flex items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-semibold",
+                    idx === 0 && "col-span-2",
                     active
                       ? "border-[#BAE6FD] bg-[#EFF8FF] text-[#0369A1]"
                       : "border-[#E8E8E8] bg-[#F8F9FA] text-[#202020]"

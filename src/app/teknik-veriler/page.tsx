@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, PackageCheck } from "lucide-react";
 import { RichText } from "@/components/rich-text";
+import { MUADIL_PARCALAR } from "@/data/muadil-parcalar";
 import { TECH_SPEC_CARDS, type TechSpecCard } from "@/data/teknik-veriler";
 import { cn } from "cn";
 
@@ -113,7 +114,7 @@ export default function TeknikVerilerPage() {
           <PackageCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#00C07A]" />
           <div>
             <p className="font-display text-base font-extrabold text-[#090C1D]">
-              Tüm 22 Kalem OEM, Muadil Kodlar ve Donör Araçlar
+              Tüm {MUADIL_PARCALAR.length} Kalem OEM, Muadil Kodlar ve Donör Araçlar
             </p>
             <p className="text-xs text-[#047857]">
               Parçacıda tek tıkla kopyalamak ve yanlış parça tuzaklarını görmek için Muadil Parça Tablosunu aç.
