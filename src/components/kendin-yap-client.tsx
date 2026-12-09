@@ -584,7 +584,7 @@ export function KendinYapClient() {
                 data-testid={`diy-card-${lesson.id}`}
                 data-open={isOpen ? "true" : "false"}
                 className={cn(
-                  "scroll-mt-24 rounded-[24px] border bg-white transition-all",
+                  "scroll-mt-32 rounded-[24px] border bg-white transition-all",
                   isLearned
                     ? "border-[#A7F3D0] bg-[#ECFDF5]/25"
                     : isOpen

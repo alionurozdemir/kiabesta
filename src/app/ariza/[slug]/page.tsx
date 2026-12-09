@@ -348,7 +348,7 @@ export default async function ArizaDetailPage({
             <li
               key={step.title}
               id={`adim-${i + 1}`}
-              className="flex scroll-mt-24 items-start gap-4 rounded-[20px] border border-[#E8E8E8] bg-[#F8F9FA] p-4 sm:p-5"
+              className="flex scroll-mt-32 items-start gap-4 rounded-[20px] border border-[#E8E8E8] bg-[#F8F9FA] p-4 sm:p-5"
             >
               <span
                 aria-hidden="true"

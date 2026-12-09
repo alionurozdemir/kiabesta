@@ -66,6 +66,9 @@ export const metadata: Metadata = {
     "Kia Besta bagaj yedek parça",
     "Kia Besta radyatör hortumu",
     "Kia Besta bakım rehberi",
+    "Kia Besta yenileme",
+    "Kia Besta modifikasyon",
+    "külbütör kapağı ısıya dayanıklı boya",
   ],
   authors: [{ name: "Ali Onur Özdemir" }],
   alternates: {

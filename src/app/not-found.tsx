@@ -5,6 +5,7 @@ import {
   Compass,
   GraduationCap,
   PackageCheck,
+  Sparkles,
   Wrench,
 } from "lucide-react";
 
@@ -44,6 +45,13 @@ export default function NotFound() {
       desc: "Bakım aralıkları ve adım adım uygulama listesi",
       icon: GraduationCap,
       accent: "hover:border-[#16C0A4] text-[#16C0A4]",
+    },
+    {
+      href: "/yenileme",
+      label: "Yenileme & Modifikasyon",
+      desc: "Motor üstü ısıya dayanıklı boya ve elektrik dokunuşları",
+      icon: Sparkles,
+      accent: "hover:border-[#6647F0] text-[#6647F0]",
     },
   ];
 

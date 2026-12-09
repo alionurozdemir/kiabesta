@@ -9,6 +9,7 @@ Tasarım koduna dokunmadan sadece `src/data/` altındaki dosyaları düzenlemeni
 - `src/data/muadil-parcalar.ts` — 1994 Kia Besta (Mazda R2) 23 kalem muadil parça, ortak araçlar ve yanlış parça uyarı tablosu
 - `src/data/bagaj-listesi.ts` — Yolda bırakmayacak 10 kritik yedek parça (poster & kodlar) ve modüler takım çantası kontrol listesi
 - `src/data/kendin-yap.ts` — Ustadan bir kere öğrenip kendin yapabileceğin 13 temel beceri, bakım aralıkları ve video çekim soruları
+- `src/data/yenileme.ts` — Yenileme & Modifikasyon (motor üstü ısıya dayanıklı sprey boya, soket/ampul ve sensör dokunuşları)
 - `src/data/teknik-veriler.ts` — Yağ, filtre, kayış, lastik PSI ve ön düzen (rot) değerleri
 - `src/data/kullanici-notlari.ts` — Saha notları (yeni not eklemek için listeye 1 kayıt ekleyin)
 

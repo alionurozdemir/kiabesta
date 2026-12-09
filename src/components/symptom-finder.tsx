@@ -43,7 +43,7 @@ export function SymptomFinder() {
   }, [query, activeCat]);
 
   return (
-    <section id="belirti-indeksi" className="scroll-mt-24 space-y-4">
+    <section id="belirti-indeksi" className="scroll-mt-32 space-y-4">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
           <p className="font-mono text-xs font-bold uppercase tracking-[0.07em] text-[#838383]">

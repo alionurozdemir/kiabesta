@@ -100,7 +100,7 @@ export function DiagnosticWizard({ mode = "compact" }: { mode?: "compact" | "ful
     <section
       id="teshis-akisi"
       aria-label="3 soruda arıza bul teşhis akışı"
-      className="scroll-mt-24 space-y-4"
+      className="scroll-mt-32 space-y-4"
     >
       {mode === "compact" && (
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">

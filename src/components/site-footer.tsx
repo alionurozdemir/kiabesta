@@ -76,6 +76,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/yenileme" className="hover:text-[#090C1D]">
+                  Yenileme &amp; Modifikasyon (Temizlik, Boya, Sensör)
+                </Link>
+              </li>
+              <li>
                 <Link href="/teknik-veriler" className="hover:text-[#090C1D]">
                   Mazda R2 Teknik Veriler (Yağ, Kayış, PSI, Rot)
                 </Link>

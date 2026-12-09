@@ -358,7 +358,7 @@ export function BagajChecklistClient() {
       <section
         id="yolda-birakmayacak-10-parca"
         aria-label={`Yolda bırakmayacak ${TEN_CRITICAL_SPARES.length} kritik yedek parça`}
-        className="print-bagaj-poster scroll-mt-24 space-y-5 rounded-[24px] border border-[#E8E8E8] bg-[#F8F9FA] p-4 sm:p-6 print:space-y-2.5 print:border-0 print:bg-white print:p-0"
+        className="print-bagaj-poster scroll-mt-32 space-y-5 rounded-[24px] border border-[#E8E8E8] bg-[#F8F9FA] p-4 sm:p-6 print:space-y-2.5 print:border-0 print:bg-white print:p-0"
       >
         {/* Print-only Poster Masthead */}
         <div className="hidden items-center justify-between gap-4 border-b-2 border-[#E8E8E8] pb-2.5 print:flex">
@@ -779,7 +779,7 @@ export function BagajChecklistClient() {
       </section>
 
       {/* Detailed Categorized Checklist Tabs (Synced with 10-Card Store) */}
-      <div id="takim-cantasi" className="scroll-mt-24 print:hidden">
+      <div id="takim-cantasi" className="scroll-mt-32 print:hidden">
         <Tabs
           value={activeTab}
           onValueChange={(val) => setTabOverride(String(val))}
